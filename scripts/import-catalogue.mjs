@@ -173,7 +173,7 @@ const categories = Object.values(CATS)
   .filter((c) => c.count > 0);
 
 // Corrections to the Albanian texts (src/data/catalogue-fixes.json, hand-editable), applied after the page addresses
-// are made so a corrected name keeps its URL: { "<id>": { "n": [[old, new]], "d": [[old, new]] },
+// are made, so a small correction keeps its URL: { "<id>": { "n": [[old, new]], "d": [[old, new]] },
 // "text": { "<whole sample / collection / preparation text>": "<corrected text>" } }. The old name stays searchable.
 // "u": "<new address>" moves a test whose name changed; its former address (kept in `uo`) redirects to the new one.
 {

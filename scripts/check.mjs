@@ -1,6 +1,6 @@
 // Checks the built site in dist/ (run after the build): internal links and #anchors, one <h1>, title, description,
 // canonical, hreflang pairs, html lang, unique ids, valid JSON-LD, image alt and size, sitemap entries and leftover
-// placeholder text.
+// placeholder text, and Serbian words in page addresses or on screen.
 // No dependencies: `node scripts/check.mjs` (OUT_DIR and BASE_PATH as for the build). Exits with 1 when something is wrong.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,9 +49,15 @@ for (const f of html.filter(isRedirect)) {
   else if (to.includes('#') && !fs.readFileSync(target(to), 'utf8').includes(` id="${to.split('#')[1]}"`)) err(f, `redirect to a missing section (${to})`);
 }
 
+// Serbian (or wrong) words that came with the catalogue export. Allowed only as hidden search words and in the former
+// addresses that redirect ("strisho", not "bris"; "hormone", not "hormone seksuale").
+const WRONG_WORDS = /(?<![\p{L}\d])(bris(?:a|u|evi)?|ritam|mleka|mleko|krvi|polni|aktivni|amonijak|kateholamini|alkohol|hormon[a-z]* seksual[a-z]*|[a-z]+urija)(?![\p{L}\d])/iu;
+
 for (const f of html.filter((x) => !isRedirect(x))) {
   const s = src.get(f);
   const rel = path.relative(DIST, f);
+  const inAddress = rel.replace(/[-_/\\]/g, ' ').match(WRONG_WORDS);
+  if (inAddress) err(f, `address contains "${inAddress[0]}"`);
   const is404 = /(^|\/)404\.html$/.test(rel);
   const lang = (s.match(/<html lang="([^"]+)"/) || [])[1];
   const expectLang = LANGS.find((l) => l !== 'sq' && rel.startsWith(`${l}/`)) ?? 'sq';
@@ -76,6 +82,10 @@ for (const f of html.filter((x) => !isRedirect(x))) {
     try { JSON.parse(m[1]); } catch (e) { err(f, `invalid JSON-LD: ${e.message}`); }
   }
   // leftovers
+  if (!rel.startsWith('de/')) {
+    const wrong = s.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').match(WRONG_WORDS);
+    if (wrong) err(f, `visible text contains "${wrong[0]}"`);
+  }
   for (const bad of ['lorem', 'ipsum', 'TODO', 'undefined', 'NaN', '[object', '{n}', '{name}', '{t}']) {
     const visible = s.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
     if (visible.includes(bad)) err(f, `visible text contains "${bad}"`);

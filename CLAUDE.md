@@ -20,7 +20,8 @@ the repo.
 - Full lab catalogue `src/data/catalogue.json` (generated: `node scripts/import-catalogue.mjs <export.js>`, never edit by
   hand; never import another lab's prices or result times), English + panel components in
   `src/data/catalogue-translations.json` (hand-editable; German under `de`), Albanian corrections in
-  `src/data/catalogue-fixes.json` (applied by the importer, URLs stay), page `src/pages/catalogue.mjs` + `src/assets/catalogue.js`.
+  `src/data/catalogue-fixes.json` (applied by the importer; `"u"` moves a page whose
+  address has a wrong word, the old one redirects), page `src/pages/catalogue.mjs` + `src/assets/catalogue.js`.
   Show only the page language (no Serbian on screen; it stays a search alias).
 - Services `src/data/services.mjs` (the clinic's list: Laboratori with five modules — hematologji, biokimi, hormone,
   imunologji, mikrobiologji — then the specialist services; former addresses in `RETIRED_SERVICES`), common tests

@@ -255,7 +255,8 @@ missing (it then shows the Albanian one).
 and wording fixes to them go in `src/data/catalogue-fixes.json` (hand-editable): `{"<id>": {"n": [[old, new]], "d":
 [[old, new]]}, "text": {"<whole old text>": "<whole new text>"}}`. The importer applies them after it makes the
 addresses, so `/analizat/<test>/` stays the same, keeps the old name searchable, and stops if an `old` no longer
-matches. When a `text` entry changes, rename its key in `catalogue-translations.json` too.
+matches. When the address itself has a wrong word, add `"u": "<new-address>"`: the page moves there and the former
+address (`uo` in the catalogue) redirects – done for 113 tests, mostly `bris-…` → `strisho-…`. When a `text` entry changes, rename its key in `catalogue-translations.json` too.
 
 **A page for every test.** Each of the 1 006 entries also has its own page, `/analizat/<test>/` (and
 `/en/analizat/<test>/`, `/de/analizat/<test>/`), for example `/analizat/acid-urik/`: what the test is for, the sample, how it is collected,
@@ -431,7 +432,7 @@ before launch – stock people must never be presented as Human+ staff (no names
 | `scripts/build.mjs` | builds `dist/`: pages, sitemap, robots, manifest, llms.txt, 404 and `.htaccess` for Hostinger |
 | `src/lib/security.mjs` | the Content-Security-Policy (meta tag and production header), Permissions-Policy, Referrer-Policy |
 | `src/pages/privacy.mjs` | the privacy page `/privatesia/` (data on the device with delete buttons, server, outside services) |
-| `scripts/check.mjs` | checks `dist/`: links, anchors, images (alt, width, height), one H1, titles, descriptions, hreflang, ids, JSON-LD, sitemap, no fictional sample profile in a production build |
+| `scripts/check.mjs` | checks `dist/`: links, anchors, images (alt, width, height), one H1, titles, descriptions, hreflang, ids, JSON-LD, sitemap, no Serbian words from the export in an address or on screen (`WRONG_WORDS`), no fictional sample profile in a production build |
 | `scripts/serve.mjs` | local preview server |
 | `scripts/import-catalogue.mjs` | turns a catalogue export into `src/data/catalogue.json` (see below) |
 | `.github/workflows/pages.yml` | build + check on every push, publish the default branch to GitHub Pages |

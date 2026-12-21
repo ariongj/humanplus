@@ -252,7 +252,8 @@
     "punktat",
     "lëng punksioni"
    ]
-  ]
+  ],
+  "u": "adenozin-deaminaza-leng-punksioni"
  },
  "k17943": {
   "n": [
@@ -276,7 +277,8 @@
     "orëshe (mikroalbuminurija)",
     "orëshe (mikroalbuminuri)"
    ]
-  ]
+  ],
+  "u": "albumine-ne-urine-24-oreshe-mikroalbuminuri"
  },
  "k17490": {
   "n": [
@@ -284,7 +286,8 @@
     "mëngjesit (mikroalbuminurija)",
     "mëngjesit (mikroalbuminuri)"
    ]
-  ]
+  ],
+  "u": "albumine-ne-urinen-e-dyte-te-mengjesit-mikroalbuminuri"
  },
  "k17938": {
   "n": [
@@ -292,7 +295,8 @@
     "Androstendion",
     "Androstenedion"
    ]
-  ]
+  ],
+  "u": "androstenedion"
  },
  "k17372": {
   "n": [
@@ -314,7 +318,8 @@
     "Alergjenë mleka (f2",
     "Alergjenë të qumështit (f2"
    ]
-  ]
+  ],
+  "u": "alergjene-te-qumeshtit-f2-f76-f77-f78-e204-dhe-gluten-f79"
  },
  "k17373": {
   "n": [
@@ -386,7 +391,8 @@
     "Alfacet (cefahlor)- alergji",
     "Alfacet (cefaklor) – alergji"
    ]
-  ]
+  ],
+  "u": "alfacet-cefaklor-alergji"
  },
  "k17726": {
   "n": [
@@ -426,7 +432,8 @@
     "Amonijak",
     "Amoniak"
    ]
-  ]
+  ],
+  "u": "amoniak"
  },
  "k17727": {
   "n": [
@@ -1096,7 +1103,8 @@
     "ndaj Steroid-21-Hidroksilazu në",
     "ndaj steroid-21-hidroksilazës në"
    ]
-  ]
+  ],
+  "u": "antitrupa-ndaj-steroid-21-hidroksilazes-ne-serum"
  },
  "k21329": {
   "n": [
@@ -1316,7 +1324,8 @@
     "Bris nazofaringeal",
     "Strisho nazofaringeale"
    ]
-  ]
+  ],
+  "u": "strisho-nazofaringeale-bakteriologji-mikologji"
  },
  "k18080": {
   "n": [
@@ -1328,7 +1337,8 @@
     "Bris cervikal",
     "Strisho cervikale"
    ]
-  ]
+  ],
+  "u": "strisho-cervikale-preparat-direkt-per-n-gonorrhoeae"
  },
  "k18059": {
   "n": [
@@ -1340,7 +1350,8 @@
     "Bris uretral",
     "Strisho uretrale"
    ]
-  ]
+  ],
+  "u": "strisho-uretrale-preparat-direkt-per-n-gonorrhoeae"
  },
  "k18056": {
   "n": [
@@ -1362,7 +1373,8 @@
     "tamponi uretral",
     "strishoja uretrale"
    ]
-  ]
+  ],
+  "u": "strisho-uretrale-preparat-direkt-per-trichomonas-vag"
  },
  "k18069": {
   "n": [
@@ -1380,7 +1392,8 @@
     "tamponit vaginal",
     "strishos vaginale"
    ]
-  ]
+  ],
+  "u": "strisho-vaginale-preparat-direkt-per-trichomonas-vag"
  },
  "k18159": {
   "n": [
@@ -1392,7 +1405,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-fytit-bakteriologji-anaerob"
  },
  "k18107": {
   "n": [
@@ -1404,7 +1418,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-glansit-mikologji"
  },
  "k18009": {
   "n": [
@@ -1416,7 +1431,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-gjuhes-mikologji"
  },
  "k18165": {
   "n": [
@@ -1428,7 +1444,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-plages-bakteriologji-aerob"
  },
  "k18105": {
   "n": [
@@ -1446,7 +1463,8 @@
     "tamponit të",
     "strishos së"
    ]
-  ]
+  ],
+  "u": "strisho-e-prepucit-mikologji"
  },
  "k18109": {
   "n": [
@@ -1458,7 +1476,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-vulves-mikologji"
  },
  "k18106": {
   "n": [
@@ -1470,7 +1489,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-cepat-e-buzeve-mikologji"
  },
  "k18066": {
   "n": [
@@ -1482,7 +1502,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-cepat-e-buzeve-bakteriologji-mikologji"
  },
  "k18127": {
   "n": [
@@ -1494,7 +1515,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-zgavra-e-mitres-bakteriologji-aerob"
  },
  "k18139": {
   "n": [
@@ -1506,7 +1528,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-zgavra-e-mitres-bakteriologji-anaerob"
  },
  "k18161": {
   "n": [
@@ -1524,7 +1547,8 @@
     "tamponit uretral",
     "strishos uretrale"
    ]
-  ]
+  ],
+  "u": "strisho-uretrale-bakteriologji-anaerob"
  },
  "k17362": {
   "n": [
@@ -1638,7 +1662,8 @@
     "komplikacionesh",
     "komplikimesh"
    ]
-  ]
+  ],
+  "u": "chlamydia-trachomatis-pcr-strisho-urine-leng-seminal"
  },
  "k21332": {
   "n": [
@@ -1708,7 +1733,8 @@
     "Coxiella burnetti (ethe Q) IgG",
     "Coxiella burnetii (ethe Q) IgG"
    ]
-  ]
+  ],
+  "u": "coxiella-burnetii-ethe-q-igg-antitrupa"
  },
  "k45163": {
   "n": [
@@ -1716,7 +1742,8 @@
     "Coxiella burnetti (ethe Q) IgM",
     "Coxiella burnetii (ethe Q) IgM"
    ]
-  ]
+  ],
+  "u": "coxiella-burnetii-ethe-q-igm-antitrupa"
  },
  "k18277": {
   "n": [
@@ -1894,7 +1921,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "eozinofile-ne-hunde-strisho"
  },
  "k17341": {
   "n": [
@@ -1962,7 +1990,8 @@
     "Etanol(Alkohol)",
     "Etanol (alkool)"
    ]
-  ]
+  ],
+  "u": "etanol-alkool"
  },
  "k17605": {
   "n": [
@@ -1974,7 +2003,8 @@
     ")-urinë",
     ") – urinë"
    ]
-  ]
+  ],
+  "u": "etanol-alkool-urine"
  },
  "k18258": {
   "n": [
@@ -2268,7 +2298,8 @@
     "Hitotriozidaza-aktiviteti",
     "Kitotriozidaza – aktiviteti"
    ]
-  ]
+  ],
+  "u": "kitotriozidaza-aktiviteti"
  },
  "k17294": {
   "n": [
@@ -2308,7 +2339,8 @@
     "Holotranskobalamin (aktivni Vitaminë B12)",
     "Holotranskobalamin (vitaminë B12 aktive)"
    ]
-  ]
+  ],
+  "u": "holotranskobalamin-vitamine-b12-aktive"
  },
  "k21318": {
   "n": [
@@ -2562,7 +2594,8 @@
     "Kateholamini në plazmë",
     "Katekolamina në plazmë"
    ]
-  ]
+  ],
+  "u": "katekolamina-ne-plazme"
  },
  "k18212": {
   "n": [
@@ -2570,7 +2603,8 @@
     "Kateholamini në urinë",
     "Katekolamina në urinë"
    ]
-  ]
+  ],
+  "u": "katekolamina-ne-urine"
  },
  "k17365": {
   "n": [
@@ -2706,7 +2740,8 @@
     "Leischmania – totale antitrupa",
     "Leishmania – antitrupa totalë"
    ]
-  ]
+  ],
+  "u": "leishmania-antitrupa-totale"
  },
  "k17314": {
   "n": [
@@ -2810,7 +2845,8 @@
     "D1 (Dermatofagoides Pteronyssinus)-alergji",
     "D1 (Dermatophagoides pteronyssinus) – alergji"
    ]
-  ]
+  ],
+  "u": "marimanga-te-pluhurit-d1-dermatophagoides-pteronyssinus-alergji"
  },
  "k21184": {
   "n": [
@@ -2850,7 +2886,8 @@
     "Metahefrin Free në",
     "Metanefrinë e lirë në"
    ]
-  ]
+  ],
+  "u": "metanefrine-e-lire-ne-urine"
  },
  "k38638": {
   "n": [
@@ -3112,7 +3149,8 @@
     "Peptidurija",
     "Peptiduri"
    ]
-  ]
+  ],
+  "u": "peptiduri"
  },
  "k39292": {
   "n": [
@@ -3242,7 +3280,8 @@
     "Prokolagen-I-N terminalni propeptid (PINP",
     "Propeptidi N-terminal i prokolagjenit të tipit I (PINP"
    ]
-  ]
+  ],
+  "u": "propeptidi-n-terminal-i-prokolagjenit-te-tipit-i-pinp"
  },
  "k17700": {
   "n": [
@@ -3322,7 +3361,8 @@
     "Quadriple test",
     "Quadruple test"
    ]
-  ]
+  ],
+  "u": "quadruple-test"
  },
  "k17346": {
   "n": [
@@ -3446,7 +3486,8 @@
     "Sperma – Ureplasma urealyticum",
     "Sperma – Ureaplasma urealyticum"
    ]
-  ]
+  ],
+  "u": "sperma-ureaplasma-urealyticum"
  },
  "k18146": {
   "n": [
@@ -3474,7 +3515,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-1-neisseria-gonorrhoeae-pcr-strisho-urine-leng-seminal"
  },
  "k36708": {
   "n": [
@@ -3486,7 +3528,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-1-ureaplasma-urealyticum-pcr-strisho-urine-leng-seminal"
  },
  "k36714": {
   "n": [
@@ -3498,7 +3541,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-1-mycoplasma-genitalium-pcr-strisho-urine-leng-seminal"
  },
  "k36715": {
   "n": [
@@ -3516,7 +3560,8 @@
     "tamponit",
     "strishos"
    ]
-  ]
+  ],
+  "u": "std-1-mycoplasma-hominis-pcr-strisho-urine-leng-seminal"
  },
  "k36717": {
   "n": [
@@ -3532,7 +3577,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-1-treponema-pallidum-pcr-strisho-urine-leng-seminal"
  },
  "k36716": {
   "n": [
@@ -3548,7 +3594,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-1-trichomonas-vaginalis-pcr-strisho-urine-leng-seminal"
  },
  "k36713": {
   "n": [
@@ -3570,7 +3617,8 @@
     "tamponit",
     "strishos"
    ]
-  ]
+  ],
+  "u": "std-1-ureaplasma-parvum-pcr-strisho-urine-leng-seminal"
  },
  "k36719": {
   "n": [
@@ -3706,7 +3754,8 @@
     "Trichinela spiralis",
     "Trichinella spiralis"
    ]
-  ]
+  ],
+  "u": "trichinella-spiralis-igg-antitrupa"
  },
  "k17425": {
   "n": [
@@ -3778,7 +3827,8 @@
     "dhe Ureplasma u",
     "dhe Ureaplasma u"
    ]
-  ]
+  ],
+  "u": "urine-mycoplasma-h-dhe-ureaplasma-u"
  },
  "k17999": {
   "n": [
@@ -4144,7 +4194,8 @@
     "Bris cervikal",
     "Strisho cervikale"
    ]
-  ]
+  ],
+  "u": "strisho-cervikale-ureaplasma-urealyticum"
  },
  "k18062": {
   "d": [
@@ -4162,7 +4213,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-lekures-kulture-bakteriologjike-mikologjike"
  },
  "k17994": {
   "d": [
@@ -4180,7 +4232,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-syrit-kulture-bakteriologjike-mikologjike"
  },
  "k18148": {
   "d": [
@@ -4198,7 +4251,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-syrit-te-djathte-kulture-bakteriologjike-mikologjike"
  },
  "k18149": {
   "d": [
@@ -4216,7 +4270,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-syrit-te-majte-kulture-bakteriologjike-mikologjike"
  },
  "k18057": {
   "d": [
@@ -4234,7 +4289,8 @@
     "Bris uretral",
     "Strisho uretrale"
    ]
-  ]
+  ],
+  "u": "strisho-uretrale-mycoplasma-hominis"
  },
  "k18178": {
   "d": [
@@ -4602,7 +4658,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-mycoplasma-h-dhe-ureaplasma-u"
  },
  "k18142": {
   "n": [
@@ -4610,7 +4667,8 @@
     "Bris cervikal",
     "Strisho cervikale"
    ]
-  ]
+  ],
+  "u": "strisho-cervikale-kulture-bakteriologjike-anaerobe"
  },
  "k18007": {
   "n": [
@@ -4624,7 +4682,8 @@
     "tamponit cervikal",
     "strishos cervikale"
    ]
-  ]
+  ],
+  "u": "strisho-cervikale-kulture-bakteriologjike-mikologjike"
  },
  "k18103": {
   "n": [
@@ -4632,7 +4691,8 @@
     "Bris cervikal",
     "Strisho cervikale"
    ]
-  ]
+  ],
+  "u": "strisho-cervikale-kulture-mikologjike"
  },
  "k18123": {
   "n": [
@@ -4646,7 +4706,8 @@
     "tamponin cervikal",
     "strishon cervikale"
    ]
-  ]
+  ],
+  "u": "strisho-cervikale-mycoplasma-h-dhe-ureaplasma-u"
  },
  "k18073": {
   "n": [
@@ -4654,7 +4715,8 @@
     "Bris cervikal",
     "Strisho cervikale"
    ]
-  ]
+  ],
+  "u": "strisho-cervikale-mycoplasma-hominis"
  },
  "k18061": {
   "n": [
@@ -4662,7 +4724,8 @@
     "Bris cervikal",
     "Strisho cervikale"
    ]
-  ]
+  ],
+  "u": "strisho-cervikale-preparat-direkt-i-ngjyrosur-sipas-gram-it"
  },
  "k18088": {
   "n": [
@@ -4670,7 +4733,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-buzes-bakteriologji-mikologji"
  },
  "k17974": {
   "n": [
@@ -4684,7 +4748,8 @@
     "tamponin e fytit",
     "strishon e fytit"
    ]
-  ]
+  ],
+  "u": "strisho-e-fytit-antigjeni-i-streptokokut-te-grupit-a-test-i-shpejte"
  },
  "k17975": {
   "n": [
@@ -4698,7 +4763,8 @@
     "tamponit të",
     "strishos së"
    ]
-  ]
+  ],
+  "u": "strisho-e-fytit-kulture-bakteriologjike-mikologjike"
  },
  "k18084": {
   "n": [
@@ -4706,7 +4772,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-glansit-bakteriologji-mikologji"
  },
  "k18046": {
   "n": [
@@ -4714,7 +4781,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-gjuhes-bakteriologji-mikologji"
  },
  "k17993": {
   "n": [
@@ -4728,7 +4796,8 @@
     "tamponit nazal",
     "strishos nazale"
    ]
-  ]
+  ],
+  "u": "strisho-e-hundes-kulture-bakteriologjike"
  },
  "k18014": {
   "n": [
@@ -4742,7 +4811,8 @@
     "tamponit nazal",
     "strishos nazale"
    ]
-  ]
+  ],
+  "u": "strisho-e-hundes-kulture-mikologjike"
  },
  "k18090": {
   "n": [
@@ -4750,7 +4820,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-kanules-bakteriologji-mikologji"
  },
  "k18101": {
   "n": [
@@ -4758,7 +4829,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-lekures-kulture-mikologjike"
  },
  "k18051": {
   "n": [
@@ -4766,7 +4838,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-mishrave-te-dhembeve-bakteriologji-mikologji"
  },
  "k18143": {
   "n": [
@@ -4774,7 +4847,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-plages-kulture-bakteriologjike-anaerobe"
  },
  "k18064": {
   "n": [
@@ -4788,7 +4862,8 @@
     "tamponit të",
     "strishos së"
    ]
-  ]
+  ],
+  "u": "strisho-e-plages-kulture-bakteriologjike-mikologjike"
  },
  "k18011": {
   "n": [
@@ -4796,7 +4871,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-prepucit-bakteriologji-mikologji"
  },
  "k17992": {
   "n": [
@@ -4804,7 +4880,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-veshit-kulture-bakteriologjike-mikologjike"
  },
  "k18134": {
   "n": [
@@ -4812,7 +4889,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-veshit-kulture-mikologjike"
  },
  "k18150": {
   "n": [
@@ -4820,7 +4898,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-veshit-te-djathte-kulture-bakteriologjike-mikologjike"
  },
  "k18018": {
   "n": [
@@ -4828,7 +4907,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-veshit-te-djathte-kulture-mikologjike"
  },
  "k18151": {
   "n": [
@@ -4836,7 +4916,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-veshit-te-majte-kulture-bakteriologjike-mikologjike"
  },
  "k18133": {
   "n": [
@@ -4844,7 +4925,8 @@
     "Bris i",
     "Strisho e"
    ]
-  ]
+  ],
+  "u": "strisho-e-veshit-te-majte-kulture-mikologjike"
  },
  "k18081": {
   "n": [
@@ -4858,7 +4940,8 @@
     "Tamponi i vulvës",
     "Strishoja e vulvës"
    ]
-  ]
+  ],
+  "u": "strisho-e-vulves-bakteriologji-mikologji"
  },
  "k18074": {
   "n": [
@@ -4866,7 +4949,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-aknet-bakteriologji-mikologji"
  },
  "k18032": {
   "n": [
@@ -4874,7 +4958,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-maja-e-kateterit-vaskular-bakteriologji-mikologji"
  },
  "k18048": {
   "n": [
@@ -4882,7 +4967,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-zgavra-e-gojes-bakteriologji-mikologji"
  },
  "k18010": {
   "n": [
@@ -4890,7 +4976,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-zgavra-e-mitres-bakteriologji-mikologji-aerob"
  },
  "k18075": {
   "n": [
@@ -4898,7 +4985,8 @@
     "Bris",
     "Strisho"
    ]
-  ]
+  ],
+  "u": "strisho-nga-zona-anale-bakteriologji-mikologji"
  },
  "k17991": {
   "n": [
@@ -4906,7 +4994,8 @@
     "Bris uretral",
     "Strisho uretrale"
    ]
-  ]
+  ],
+  "u": "strisho-uretrale-bakteriologji-mikologji"
  },
  "k18122": {
   "n": [
@@ -4920,7 +5009,8 @@
     "tamponi uretral",
     "strishoja uretrale"
    ]
-  ]
+  ],
+  "u": "strisho-uretrale-ureaplasma-u-dhe-mycoplasma-h"
  },
  "k18058": {
   "n": [
@@ -4934,7 +5024,8 @@
     "tampon uretral",
     "strisho uretrale"
    ]
-  ]
+  ],
+  "u": "strisho-uretrale-ureaplasma-urealyticum"
  },
  "k18144": {
   "n": [
@@ -4948,7 +5039,8 @@
     "tamponit vaginal",
     "strishos vaginale"
    ]
-  ]
+  ],
+  "u": "strisho-vaginale-kulture-bakteriologjike-anaerobe"
  },
  "k17979": {
   "n": [
@@ -4962,7 +5054,8 @@
     "tamponit vaginal",
     "strishos vaginale"
    ]
-  ]
+  ],
+  "u": "strisho-vaginale-kulture-bakteriologjike-mikologjike"
  },
  "k17985": {
   "n": [
@@ -4970,7 +5063,8 @@
     "Bris vaginal",
     "Strisho vaginale"
    ]
-  ]
+  ],
+  "u": "strisho-vaginale-kulture-mikologjike"
  },
  "k17986": {
   "n": [
@@ -4984,7 +5078,8 @@
     "tamponi vaginal",
     "strishoja vaginale"
    ]
-  ]
+  ],
+  "u": "strisho-vaginale-preparat-direkt-i-ngjyrosur-sipas-gram-it"
  },
  "k18068": {
   "n": [
@@ -4998,7 +5093,8 @@
     "tamponin vaginal",
     "strishon vaginale"
    ]
-  ]
+  ],
+  "u": "strisho-vaginale-preparat-direkt-per-vaginoze-bakteriale"
  },
  "k36721": {
   "n": [
@@ -5006,7 +5102,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "hpv-std-1-pcr-2-strisho-urine-leng-seminal"
  },
  "k36722": {
   "n": [
@@ -5014,7 +5111,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "hpv-std-2-pcr-2-strisho-urine-leng-seminal"
  },
  "k36723": {
   "n": [
@@ -5022,7 +5120,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "hpv-std-3-pcr-2-strisho-urine-leng-seminal"
  },
  "k36724": {
   "n": [
@@ -5030,7 +5129,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "hpv-std-4-pcr-2-strisho-urine-leng-seminal"
  },
  "k36725": {
   "n": [
@@ -5038,7 +5138,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "hpv-std-5-pcr-2-strisho-urine-leng-seminal"
  },
  "k18298": {
   "n": [
@@ -5046,7 +5147,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "hsv-1-dhe-2-ne-strisho-pcr"
  },
  "k18089": {
   "n": [
@@ -5054,7 +5156,8 @@
     "bris nazal",
     "strisho nazale"
    ]
-  ]
+  ],
+  "u": "lepra-ne-strisho-nazale-preparat-direkt"
  },
  "k36709": {
   "n": [
@@ -5062,7 +5165,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-2-dy-patogjene-te-zgjedhur-nga-lista-pcr-strisho-urine-leng-seminal"
  },
  "k36710": {
   "n": [
@@ -5070,7 +5174,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-3-tre-patogjene-te-zgjedhur-nga-lista-pcr-strisho-urine-leng-seminal"
  },
  "k36711": {
   "n": [
@@ -5084,7 +5189,8 @@
     "tamponit",
     "strishos"
    ]
-  ]
+  ],
+  "u": "std-4-kater-patogjene-te-zgjedhur-nga-lista-pcr-strisho-urine-leng-seminal"
  },
  "k36712": {
   "n": [
@@ -5092,7 +5198,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-5-pese-patogjene-te-zgjedhur-nga-lista-pcr-strisho-urine-leng-seminal"
  },
  "k36718": {
   "n": [
@@ -5100,7 +5207,8 @@
     "bris",
     "strisho"
    ]
-  ]
+  ],
+  "u": "std-6-gjashte-patogjene-te-zgjedhur-nga-lista-pcr-strisho-urine-leng-seminal"
  },
  "k55609": {
   "d": [
@@ -5116,7 +5224,8 @@
     " (KKS)",
     ""
    ]
-  ]
+  ],
+  "u": "hemogram-i-plote"
  },
  "k18140": {
   "n": [
@@ -5124,7 +5233,8 @@
     "Punktat",
     "Aspirat"
    ]
-  ]
+  ],
+  "u": "aspirat-kulture-bakteriologjike-anaerobe"
  },
  "k21331": {
   "n": [
