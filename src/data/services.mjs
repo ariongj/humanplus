@@ -32,7 +32,7 @@ export const SERVICES = [
     intro: {
       sq: 'Hemogrami është shpesh analiza e parë që kërkon mjeku: tregon qelizat e kuqe dhe të bardha, hemoglobinën dhe trombocitet. Këtu bëhen edhe analizat e koagulimit dhe grupi i gjakut — mostra merret në qendër dhe rezultatin e shqyrton mjeku juaj.',
       en: 'The blood count is often the first test a doctor asks for: it shows red and white cells, haemoglobin and platelets. Coagulation tests and blood grouping are done here too — the sample is taken at the centre and your doctor reviews the result.',
-      de: 'Das Blutbild ist oft die erste Analyse, die Ihr Arzt anordnet: Es zeigt rote und weiße Blutkörperchen, Hämoglobin und Blutplättchen. Auch Gerinnungswerte und die Blutgruppe werden hier bestimmt — die Probe wird im Zentrum entnommen, und Ihr Arzt beurteilt das Ergebnis.',
+      de: 'Das Blutbild ist oft die erste Analyse, die Ihre Ärztin oder Ihr Arzt anordnet: Es zeigt rote und weiße Blutkörperchen, Hämoglobin und Blutplättchen. Auch Gerinnungswerte und die Blutgruppe werden hier bestimmt — die Probe wird im Zentrum entnommen, und Ihre Ärztin oder Ihr Arzt beurteilt das Ergebnis.',
     },
     items: {
       sq: [
@@ -52,7 +52,7 @@ export const SERVICES = [
       de: [
         'Großes Blutbild — rote und weiße Blutkörperchen, Hämoglobin, Blutplättchen',
         'Blutsenkungsgeschwindigkeit (BSG)',
-        'Gerinnung: Prothrombinzeit (PT/INR), aPTT, Fibrinogen',
+        'Gerinnung: Prothrombinzeit (Quick/INR), aPTT, Fibrinogen',
         'Blutgruppe und Rhesusfaktor',
         'Retikulozyten',
       ],
@@ -161,7 +161,7 @@ export const SERVICES = [
     intro: {
       sq: 'Analizat imunologjike tregojnë si reagon sistemi mbrojtës i trupit: nëse ka inflamacion dhe nëse trupi prodhon antitrupa kundër vetes, ndaj një alergjeni apo ndaj një infeksioni. Rezultatin jua shpjegon mjeku juaj.',
       en: 'Immunology tests show how the body’s defences are reacting: whether there is inflammation, and whether the body makes antibodies against itself, against an allergen or against an infection. Your doctor explains the result.',
-      de: 'Immunologische Analysen zeigen, wie die Abwehr des Körpers reagiert: ob eine Entzündung vorliegt und ob der Körper Antikörper gegen sich selbst, gegen ein Allergen oder gegen eine Infektion bildet. Ihr Arzt erklärt Ihnen das Ergebnis.',
+      de: 'Immunologische Analysen zeigen, wie die Abwehr des Körpers reagiert: ob eine Entzündung vorliegt und ob der Körper Antikörper gegen sich selbst, gegen ein Allergen oder gegen eine Infektion bildet. Ihre Ärztin oder Ihr Arzt erklärt Ihnen das Ergebnis.',
     },
     items: {
       sq: [
@@ -203,7 +203,7 @@ export const SERVICES = [
     intro: {
       sq: 'Kur ka dyshim për infeksion, kultura tregon cili mikrob e shkakton dhe antibiogrami se cili antibiotik vepron. Kështu mjeku zgjedh trajtimin e duhur — pa provuar kuturu. Moduli përfshin edhe parazitologjinë (parazitët në feçe) dhe mikologjinë (kërpudhat, p.sh. Candida).',
       en: 'When an infection is suspected, a culture shows which microbe causes it and the sensitivity test shows which antibiotic works. Your doctor can then choose the right treatment instead of guessing. The module also covers parasitology (parasites in stool) and mycology (fungi such as Candida).',
-      de: 'Besteht der Verdacht auf eine Infektion, zeigt eine Kultur, welcher Keim sie verursacht, und das Antibiogramm, welches Antibiotikum wirkt. So kann Ihr Arzt die richtige Behandlung wählen, statt zu raten. Der Bereich umfasst auch die Parasitologie (Parasiten im Stuhl) und die Mykologie (Pilze wie Candida).',
+      de: 'Besteht der Verdacht auf eine Infektion, zeigt eine Kultur, welcher Keim sie verursacht, und das Antibiogramm, welches Antibiotikum wirkt. So kann Ihre Ärztin oder Ihr Arzt die richtige Behandlung wählen, statt zu raten. Der Bereich umfasst auch die Parasitologie (Parasiten im Stuhl) und die Mykologie (Pilze wie Candida).',
     },
     items: {
       sq: [
@@ -291,7 +291,7 @@ export const SERVICES = [
     intro: {
       sq: 'Shëndeti i gruas kërkon kohë, besim dhe diskrecion. Ju presim për kontrolle të rregullta, për një shqetësim të ri ose për ndjekje sipas udhëzimit të mjekut — me analizat hormonale dhe strishot në të njëjtën qendër.',
       en: 'Women’s health needs time, trust and discretion. Come for a regular check-up, a new concern or follow-up as your doctor advises — with hormone tests and swabs at the same centre.',
-      de: 'Frauengesundheit braucht Zeit, Vertrauen und Diskretion. Kommen Sie zur regelmäßigen Kontrolle, mit einem neuen Anliegen oder zur Verlaufskontrolle nach Empfehlung Ihres Arztes — Hormonuntersuchungen und Abstriche erfolgen im selben Zentrum.',
+      de: 'Frauengesundheit braucht Zeit, Vertrauen und Diskretion. Kommen Sie zur regelmäßigen Kontrolle, mit einem neuen Anliegen oder zur Verlaufskontrolle nach Empfehlung Ihrer Ärztin oder Ihres Arztes — Hormonuntersuchungen und Abstriche erfolgen im selben Zentrum.',
     },
     items: {
       sq: [

@@ -223,6 +223,7 @@
   }
   function panels() { return [p(T.panels), linkList(C.panels), actions([[T.panels_all, C.urls.panels, 'clipboard-list']])]; }
   function services() { return [p(T.services), linkList(C.services.map(function (s) { return [s.name, s.url]; })), actions([[T.book_btn, C.urls.book, 'calendar-check', 'main']])]; }
+  function team() { return [p(T.team), actions([[T.team_btn, C.urls.team, 'users', 'main'], [T.call_btn, tel(), 'phone']])]; }
   function service(s) {
     return [el('p', 'chat-q', s.name), p(s.short), actions([[T.service_book, C.urls.book + '?sherbimi=' + encodeURIComponent(s.slug), 'calendar-check', 'main'], [T.service_more, s.url, 'arrow-right']])];
   }
@@ -367,7 +368,7 @@
     if (matches(f, ws, I.emergency).length) return { a: [emergency()], next: [] };
     if (matches(f, ws, I.result).length && matches(f, ws, I.meaning).length) return { a: [interpret()], next: ['book', 'contact'] };
     var hit = {};
-    ['hours', 'where', 'contact', 'book', 'price', 'results', 'prep', 'panels', 'services', 'greet', 'thanks'].forEach(function (k) {
+    ['hours', 'where', 'contact', 'book', 'price', 'results', 'prep', 'panels', 'team', 'services', 'greet', 'thanks'].forEach(function (k) {
       var m = matches(f, ws, I[k]);
       if (m.length) { hit[k] = 1; used = used.concat(m); }
     });
@@ -385,7 +386,8 @@
     if (hit.price) { out.push(price()); next.push('test'); }
     if (hit.results && !hit.price) { out.push(results()); }
     depts.slice(0, 2).forEach(function (s) { out.push(service(s)); });
-    if (hit.services && !depts.length) out.push(services());
+    if (hit.team && !depts.length) { out.push(team()); next.push('book', 'hours'); }
+    else if (hit.services && !depts.length) out.push(services());
     if (hit.panels) out.push(panels());
     var skip = { cmimi: hit.price, rezultatet: hit.results, termin: hit.book };
     // A question from the FAQ only when nothing above answered it (no doubled answers).
@@ -393,7 +395,7 @@
     if (faq) out.push(faqAnswer(faq));
     var r = rest(ws, used);
     var answered = out.length;
-    var onlyHelpers = !hit.hours && !hit.where && !hit.contact && !hit.panels && !hit.services && !depts.length && !faq;
+    var onlyHelpers = !hit.hours && !hit.where && !hit.contact && !hit.panels && !hit.team && !hit.services && !depts.length && !faq;
     var tests = r.replace(/ /g, '').length >= 2 && onlyHelpers ? testAnswer(r, text, false) : null;
     var menu = false;
     // Said when no test matched either: the preparation types, a greeting / thanks, or "ask reception".

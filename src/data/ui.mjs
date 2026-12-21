@@ -86,7 +86,7 @@ export const UI = dict('ui', {
     list_copy: 'Kopjo listën',
     list_copied: 'Lista u kopjua',
     list_prep: 'Përgatitja për këto analiza',
-    list_msg_hello: 'Përshëndetje Human+! Dëshiroj informata për çmimin dhe terminin për këto analiza:',
+    list_msg_hello: 'Përshëndetje Human+! Dëshiroj informacion për çmimin dhe terminin për këto analiza:',
     list_msg_thanks: 'Faleminderit!',
     list_mail_subject: 'Pyetje për analizat',
     close: 'Mbyll',

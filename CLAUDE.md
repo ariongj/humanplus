@@ -51,7 +51,8 @@ the repo.
   strip *below* the header, never above it; on phones keep that strip to one line. A utility bar above the header
   looks like a demo.
 - **Albanian first, English and German complete.** Every visible string exists in sq, en and de (`LANGS` in
-  `src/data/site.mjs`); `dict()` fails the build otherwise. German uses the formal *Sie*.
+  `src/data/site.mjs`); `dict()` fails the build otherwise. German uses the formal *Sie*,
+  and the reader's doctor is always *Ihre Ärztin oder Ihr Arzt*. No Serbian words in names or addresses ("strisho", not "bris").
   Albanian writes weekdays and months in lower case inside a sentence.
 - **Missing facts stay missing.** No invented prices, doctor names, ratings, reviews, certificates, result times,
   guarantees, reply-time promises or equipment. Ask, or answer "ask us". List anything assumed in README →

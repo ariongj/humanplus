@@ -198,7 +198,7 @@ const T = dict('home', {
     how2_t: 'Vorbereiten',
     how2_d: 'Prüfen Sie, ob Sie nüchtern kommen sollen und wie die Probe entnommen wird. Bringen Sie Ihren Ausweis und frühere Befunde mit.',
     how3_t: 'Besuch und Ergebnisse',
-    how3_d: 'Der Arzt untersucht Sie, oder die Probe wird entnommen. Das Team sagt Ihnen, wann und wie Sie Ihre Ergebnisse erhalten.',
+    how3_d: 'Die Ärztin oder der Arzt untersucht Sie, oder die Probe wird entnommen. Das Team sagt Ihnen, wann und wie Sie Ihre Ergebnisse erhalten.',
     how3_link: 'Wann liegen die Ergebnisse vor?',
     visit_eyebrow: 'Besuchen Sie uns',
     visit_title: 'In der Rruga B, *Prishtina*.',

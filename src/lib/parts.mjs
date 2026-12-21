@@ -112,7 +112,7 @@ export function panelMessage(ctx, p) {
   const name = L(p.name, lang);
   const tests = p.tests.map((id) => testName(id, lang)).join(', ');
   return {
-    sq: `Përshëndetje Human+! Dëshiroj informata për paketën "${name}" (${tests}).`,
+    sq: `Përshëndetje Human+! Dëshiroj informacion për paketën "${name}" (${tests}).`,
     en: `Hello Human+! I would like information about the "${name}" check-up (${tests}).`,
     de: `Hallo Human+! Ich hätte gerne Informationen zum Check-up „${name}“ (${tests}).`,
   }[lang];

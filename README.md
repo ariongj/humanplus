@@ -95,10 +95,12 @@ and illustrated portraits (the receptionist has none, to show the initials). The
 
 - every card and page is labelled *Shembull* / *Example* / *Beispiel*, and a note above them says the people are
   fictional; the page titles start with the label;
-- their pages are not indexed and carry no `Person` data; their WhatsApp button sends the general message, not a name;
+- their pages are not indexed, carry no `Person` data and are not listed in `sitemap.xml` or `llms.txt`; their WhatsApp
+  button sends the general message, not a name;
 - a build for the clinic's domain (`SITE_URL=https://humanplusks.com`, also `npm test`) never includes them, and they
-  disappear everywhere as soon as `TEAM` has its first real person. `STAFF_SAMPLES=1` (or `0`) forces them on or off,
-  e.g. for a local preview: `STAFF_SAMPLES=1 node scripts/build.mjs`.
+  disappear everywhere as soon as `TEAM` has its first real person. `scripts/check.mjs` stops a production build that
+  contains one, and a sample that is indexable or listed. To see them locally, build as a preview:
+  `SITE_URL=https://ariongj.github.io node scripts/build.mjs` (`STAFF_SAMPLES=0` leaves them out).
 
 ### On every page
 
@@ -165,7 +167,7 @@ request by e-mail.
 A chat window on every page (*Pyetni asistentin* / *Ask our assistant* / *Assistent fragen*) that answers **only
 from what the site already says**: opening hours with the live status, the address with directions and the map,
 phones, WhatsApp, Viber, e-mail and social profiles, how booking works, the preparation guide, the check-up panels,
-the laboratory modules and specialist services, the FAQ, and the full lab catalogue – type a test name ("vitamina D", "TSH", "Harnsäure") to get
+the laboratory modules and specialist services, who works here (a link to the staff page), the FAQ, and the full lab catalogue – type a test name ("vitamina D", "TSH", "Harnsäure") to get
 its sample and preparation with an **Add to list** button. Price questions get the clinic's answer (reception gives
 prices) plus the list and WhatsApp; anything it does not know goes to reception on WhatsApp with the question
 already typed.
@@ -429,7 +431,7 @@ before launch – stock people must never be presented as Human+ staff (no names
 | `scripts/build.mjs` | builds `dist/`: pages, sitemap, robots, manifest, llms.txt, 404 and `.htaccess` for Hostinger |
 | `src/lib/security.mjs` | the Content-Security-Policy (meta tag and production header), Permissions-Policy, Referrer-Policy |
 | `src/pages/privacy.mjs` | the privacy page `/privatesia/` (data on the device with delete buttons, server, outside services) |
-| `scripts/check.mjs` | checks `dist/`: links, anchors, images (alt, width, height), one H1, titles, descriptions, hreflang, ids, JSON-LD, sitemap |
+| `scripts/check.mjs` | checks `dist/`: links, anchors, images (alt, width, height), one H1, titles, descriptions, hreflang, ids, JSON-LD, sitemap, no fictional sample profile in a production build |
 | `scripts/serve.mjs` | local preview server |
 | `scripts/import-catalogue.mjs` | turns a catalogue export into `src/data/catalogue.json` (see below) |
 | `.github/workflows/pages.yml` | build + check on every push, publish the default branch to GitHub Pages |
@@ -624,6 +626,9 @@ people, until the clinic's own photos are added.
 - design and speed: 36 before/after screenshots (18 pages × 1440 / 390 px) identical apart from the map note and the
   footer link; Lighthouse (simulated mobile and desktop) 99–100 performance, 100 accessibility and best practices
   before and after; reload and back/forward keep the scroll position;
+- whole-site pass (December 2026): 22 page types × 3 languages × 1440 / 1280 / 768 / 390 / 320 px, for both versions
+  (660 page loads): no errors, failed requests, overflow, cut or touching button labels, or touch targets under 44 px;
+  axe (WCAG 2.2 A/AA + best practice) 0 violations at 1440, 1280 and 390 px;
 - language menu (same page in the other language, on desktop and phone); catalogue search (Albanian, English,
   German, Serbian, abbreviations), categories, "show more", details, list across pages and tabs (and lists saved by the earlier version), panel add, booking validation, WhatsApp text, `.ics` time zone, contact form.
 

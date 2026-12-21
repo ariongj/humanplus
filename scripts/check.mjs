@@ -105,11 +105,23 @@ for (const f of html.filter((x) => !isRedirect(x))) {
 const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 for (const p of locs) if (!fs.existsSync(target(p))) errors.push(`sitemap.xml: ${p} has no file`);
-const pages = html.filter((f) => !/404\.html$/.test(f) && !isRedirect(f)).length;
+// Fictional sample staff profiles (src/data/team-samples.mjs): preview only, never indexed, never announced.
+const samples = html.filter((f) => !isRedirect(f) && /class="sample-tag"/.test(fs.readFileSync(f, 'utf8')));
+const samplePages = samples.filter((f) => /[\\/]stafi[\\/][^\\/]+[\\/]index\.html$/.test(f));
+if (samples.length && fs.existsSync(path.join(DIST, '.htaccess'))) errors.push(`${samples.length} page(s) with fictional sample profiles in a production build`);
+const llms = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
+for (const f of samplePages) {
+  const s = fs.readFileSync(f, 'utf8');
+  if (!/<meta name="robots" content="noindex/.test(s)) err(f, 'a sample profile must be noindex');
+  if (/"@type":\s*"Person"/.test(s)) err(f, 'a sample profile must not carry Person data');
+  const at = f.slice(f.lastIndexOf('stafi')).replace(/\\/g, '/').replace('index.html', '');
+  if (locs.some((p) => p.endsWith(`/${at}`)) || llms.includes(`/${at}`)) err(f, 'a sample profile is in sitemap.xml or llms.txt');
+}
+const pages = html.filter((f) => !/404\.html$/.test(f) && !isRedirect(f)).length - samplePages.length;
 if (locs.length !== pages) errors.push(`sitemap.xml: ${locs.length} URLs for ${pages} pages`);
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ ${html.length} HTML files (${html.filter(isRedirect).length} redirects), ${locs.length} sitemap URLs — links, anchors, images, titles, descriptions, hreflang, ids and JSON-LD OK`);
+console.log(`✓ ${html.length} HTML files (${html.filter(isRedirect).length} redirects), ${locs.length} sitemap URLs${samplePages.length ? `, ${samplePages.length} sample profiles` : ''} — links, anchors, images, titles, descriptions, hreflang, ids and JSON-LD OK`);

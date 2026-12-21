@@ -8,6 +8,7 @@ import { UI } from '../data/ui.mjs';
 import { CHAT, INTENTS, SERVICE_WORDS, STOP } from '../data/chat.mjs';
 import { L } from './html.mjs';
 import { hoursRows, phoneLabel } from './layout.mjs';
+import { HAS_STAFF } from '../pages/team.mjs';
 
 /** `url(path, lang)` builds a page address; `sprite` is the icon sprite URL; `catalogue` the catalogue data URL. */
 export function chatData(lang, { url, sprite, catalogue }) {
@@ -16,7 +17,7 @@ export function chatData(lang, { url, sprite, catalogue }) {
   return {
     lang,
     sprite,
-    t: { ...CHAT[lang], book_btn: u.book, add: u.list_add, added: u.list_added, directions: u.directions, email: u.email },
+    t: { ...CHAT[lang], team: HAS_STAFF ? CHAT[lang].team : CHAT[lang].team_soon, team_soon: undefined, book_btn: u.book, add: u.list_add, added: u.list_added, directions: u.directions, email: u.email },
     hours: hoursRows(lang).map((r) => [r.label, r.value]),
     addr: `${SITE.address.street}, ${SITE.address.postalCode} ${city}`,
     maps: SITE.mapsUrl,
@@ -31,6 +32,7 @@ export function chatData(lang, { url, sprite, catalogue }) {
       prep: url('pergatitja'),
       panels: url('paketat'),
       services: url('sherbimet'),
+      team: url('stafi'),
       faq: url('pyetje'),
       tests: url('analizat'),
       map: `${url('kontakt')}#harta`,

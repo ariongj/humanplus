@@ -66,7 +66,7 @@ export const PREP = {
     text: {
       sq: 'Sipas udhëzimit të mjekut — zakonisht dita 2–5 e ciklit për FSH, LH dhe estradiol, rreth dita 21 për progesteronin.',
       en: 'As your doctor advises — usually days 2–5 of the cycle for FSH, LH and oestradiol, around day 21 for progesterone.',
-      de: 'Nach Anweisung Ihres Arztes — meist am 2.–5. Zyklustag für FSH, LH und Östradiol, um den 21. Tag für Progesteron.',
+      de: 'Nach Anweisung Ihrer Ärztin oder Ihres Arztes — meist am 2.–5. Zyklustag für FSH, LH und Östradiol, um den 21. Tag für Progesteron.',
     },
   },
   psa: {
@@ -90,7 +90,7 @@ export const PREP = {
     text: {
       sq: 'Mostra merret para fillimit të antibiotikut. Nëse tashmë jeni duke marrë antibiotik, pyesni mjekun kur ta jepni.',
       en: 'The sample is taken before starting antibiotics. If you are already taking one, ask your doctor when to give the sample.',
-      de: 'Die Probe wird vor Beginn einer Antibiotikatherapie abgenommen. Wenn Sie bereits ein Antibiotikum einnehmen, fragen Sie Ihren Arzt, wann Sie die Probe abgeben sollen.',
+      de: 'Die Probe wird vor Beginn einer Antibiotikatherapie abgenommen. Wenn Sie bereits ein Antibiotikum einnehmen, fragen Sie Ihre Ärztin oder Ihren Arzt, wann Sie die Probe abgeben sollen.',
     },
   },
   stool: {

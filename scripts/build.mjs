@@ -23,7 +23,7 @@ import { privacyPage } from '../src/pages/privacy.mjs';
 import { aboutPage, contactPage, faqPage, notFoundPage } from '../src/pages/centre.mjs';
 import { sceneFiles, photoFiles, PHOTO_DIR } from '../src/lib/photo.mjs';
 import { TEST_ROUTES } from '../src/pages/test.mjs';
-import { teamPage, TEAM_ROUTES } from '../src/pages/team.mjs';
+import { teamPage, TEAM_ROUTES, SAMPLES } from '../src/pages/team.mjs';
 import { chatData } from '../src/lib/chat.mjs';
 import { UI } from '../src/data/ui.mjs';
 import { csp, PERMISSIONS_POLICY, REFERRER_POLICY } from '../src/lib/security.mjs';
@@ -276,10 +276,12 @@ for (const [name, svg] of scenes) write(`assets/scenes/${name}`, svg);
 
 /* ---- sitemap, robots, manifest, llms.txt ---- */
 const today = new Date().toISOString().slice(0, 10);
+// Pages to announce: all but the fictional sample profiles of the preview (src/data/team-samples.mjs).
+const PUBLIC_ROUTES = SAMPLES ? ROUTES.filter((r) => !TEAM_ROUTES.includes(r)) : ROUTES;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGS.flatMap((lang) =>
-  ROUTES.map(
+  PUBLIC_ROUTES.map(
     ([p]) => `  <url>
     <loc>${absFor(p, lang)}</loc>
     <lastmod>${today}</lastmod>
@@ -327,7 +329,7 @@ write(
 - Prices are given by reception (phone, WhatsApp, e-mail); they are not published on the site.
 
 ## Pages (Albanian · English · German)
-${ROUTES.filter(([p]) => !p.startsWith('analizat/')).map(([p]) => `- [${p || 'home'}](${absFor(p, 'sq')}) · [en](${absFor(p, 'en')}) · [de](${absFor(p, 'de')})`).join('\n')}
+${PUBLIC_ROUTES.filter(([p]) => !p.startsWith('analizat/')).map(([p]) => `- [${p || 'home'}](${absFor(p, 'sq')}) · [en](${absFor(p, 'en')}) · [de](${absFor(p, 'de')})`).join('\n')}
 - Lab tests: one page per test at ${absFor('analizat', 'sq')}<test>/ (${TEST_ROUTES.length} tests; English under /en/analizat/<test>/, German under /de/analizat/<test>/)
 `,
 );

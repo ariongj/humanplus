@@ -135,7 +135,7 @@ export const TEAM_SAMPLES = [
       ],
       de: [
         'Dr. Ilir Bajrami ist klinischer Mikrobiologe. Er ist zuständig für Urinkulturen, Abstrichkulturen und Antibiogramme sowie für parasitologische und mykologische Untersuchungen.',
-        'Zeigt eine Kultur eine Infektion, sagt das von ihm erstellte Antibiogramm dem Arzt, welche Antibiotika wirken und welche nicht.',
+        'Zeigt eine Kultur eine Infektion, macht das von ihm erstellte Antibiogramm deutlich, welche Antibiotika wirken und welche nicht.',
       ],
     },
     education: {
@@ -208,7 +208,7 @@ export const TEAM_SAMPLES = [
     name: 'Drita Ahmeti',
     group: 'reception',
     services: [],
-    title: { sq: 'Recepsioniste', en: 'Receptionist', de: 'Mitarbeiterin am Empfang' },
+    title: { sq: 'Recepsioniste', en: 'Receptionist', de: 'Mitarbeiterin an der Rezeption' },
     bio: {
       sq: [
         'Drita Ahmeti ju pret në recepsion. Ajo i cakton terminet, u përgjigjet thirrjeve dhe mesazheve në WhatsApp dhe ju tregon kur dhe si t’i merrni rezultatet.',

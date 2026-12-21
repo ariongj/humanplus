@@ -82,7 +82,7 @@ const T = dict('team', {
     g_nurse: 'Pflege',
     g_reception: 'Rezeption',
     empty_h: 'Die Profile unseres Teams werden vorbereitet',
-    empty_t: 'Hier finden Sie die Namen, Fachrichtungen und Lebensläufe unserer Ärzte und Mitarbeitenden. Bis dahin sagt Ihnen die Rezeption, welcher Arzt wann Sprechstunde hat.',
+    empty_t: 'Hier finden Sie die Namen, Fachrichtungen und Lebensläufe unserer Ärzte und Mitarbeitenden. Bis dahin sagt Ihnen die Rezeption, wer wann Sprechstunde hat.',
     roles_h: 'Wer bei Human+ arbeitet',
     profile: 'Zum Profil',
     bio: 'Lebenslauf',
@@ -110,6 +110,8 @@ const SERVICE_BY_SLUG = new Map(SERVICES.map((s) => [s.slug, s]));
 const PREVIEW = /github\.io$/.test(new URL(process.env.SITE_URL ?? 'https://humanplusks.com').hostname);
 export const SAMPLES = !TEAM.length && (process.env.STAFF_SAMPLES ? process.env.STAFF_SAMPLES === '1' : PREVIEW);
 const PEOPLE = SAMPLES ? TEAM_SAMPLES : TEAM;
+/** False while /stafi/ only says that the profiles are being prepared (the assistant then says the same). */
+export const HAS_STAFF = PEOPLE.length > 0;
 
 // The list must be complete before it is published: a missing translation or an unknown service stops the build.
 (function check() {
