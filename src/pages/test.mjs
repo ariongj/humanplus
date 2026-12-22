@@ -35,6 +35,10 @@ const T = dict('test', {
     time_ask: 'Ju tregojmë kur e jepni mostrën.',
     time_confirmed: 'konfirmuar nga Human+',
     unknown: 'Na pyesni',
+    path_1: 'Para analizës',
+    path_2: 'Në qendër',
+    path_3: 'Pas analizës',
+    read: 'Si lexohet rezultati',
     prep_guide: 'Udhëzuesi i përgatitjes',
     includes: 'Përfshin',
     included_in: 'Përfshihet në',
@@ -42,7 +46,7 @@ const T = dict('test', {
     related_all: 'Të gjitha analizat në {c}',
     fact_title: 'Shkurtimisht',
     ask: 'Pyet në WhatsApp',
-    ask_msg: 'Përshëndetje Human+! Dëshiroj informata për analizën',
+    ask_msg: 'Përshëndetje Human+! Dëshiroj informacion për analizën',
     book: 'Rezervo termin',
     info_note: 'Katalog informues. Disponueshmërinë në Human+, çmimin, mostrën dhe përgatitjen e saktë i konfirmon laboratori — na dërgoni listën ose na telefononi.',
     back: 'Kthehu te katalogu',
@@ -69,6 +73,10 @@ const T = dict('test', {
     time_ask: 'We will tell you when you give the sample.',
     time_confirmed: 'confirmed by Human+',
     unknown: 'Ask us',
+    path_1: 'Before the test',
+    path_2: 'At the centre',
+    path_3: 'After the test',
+    read: 'How to read your results',
     prep_guide: 'Preparation guide',
     includes: 'Includes',
     included_in: 'Included in',
@@ -103,6 +111,10 @@ const T = dict('test', {
     time_ask: 'Das sagen wir Ihnen bei der Probenabgabe.',
     time_confirmed: 'von Human+ bestätigt',
     unknown: 'Fragen Sie uns',
+    path_1: 'Vor der Analyse',
+    path_2: 'Im Zentrum',
+    path_3: 'Nach der Analyse',
+    read: 'So lesen Sie Ihr Ergebnis',
     prep_guide: 'Leitfaden zur Vorbereitung',
     includes: 'Enthält',
     included_in: 'Enthalten in',
@@ -150,6 +162,9 @@ const prepSentence = (p) => {
 };
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…` : s);
 
+// The icon of the sample a test needs: urine, a swab, or blood.
+const sampleIcon = (x) => (/urin/i.test(x.co || x.sp) ? 'test-tubes' : /strisho|tampon|swab|abstrich/i.test(x.co || x.sp) ? 'pipette' : 'droplet');
+
 export const testPath = (x) => `analizat/${x.u}`;
 
 export function testPage(ctx, id) {
@@ -184,7 +199,7 @@ export function testPage(ctx, id) {
     lead: x.d ? clip(firstSentence(x.d), 220) : t.lead_fallback.replace('{c}', cat),
     actions: h`<div class="test-chips">
       ${x.c.map((c) => h`<a class="chip chip-link" href="${esc(ctx.url('analizat'))}?kategoria=${esc(c)}">${esc(catName(c, lang))}</a>`)}
-      ${x.co && h`<span class="chip chip-brand">${icon(/urin/i.test(x.co) ? 'test-tubes' : /strisho|bris|tampon|swab|abstrich/i.test(x.co) ? 'syringe' : 'droplet', { size: 14 })}${esc(x.co)}</span>`}
+      ${x.co && h`<span class="chip chip-brand">${icon(sampleIcon(x), { size: 14 })}${esc(x.co)}</span>`}
       ${x.m?.length > 0 && h`<span class="chip chip-violet">${esc(`${x.m.length} ${t.parts}`)}</span>`}
     </div>`,
     aside: facts,
@@ -206,13 +221,11 @@ export function testPage(ctx, id) {
         </aside>` : ''}
 
         <h2 class="group-title" id="h-sample">${esc(t.sample_title)}</h2>
-        <dl class="test-dl">
-          <div><dt>${esc(t.sample)}</dt><dd>${esc(x.sp || t.unknown)}</dd></div>
-          ${x.co && x.co !== x.sp && h`<div><dt>${esc(t.collection)}</dt><dd>${esc(x.co)}</dd></div>`}
-          <div><dt>${esc(t.prep)}</dt><dd>${esc(x.p || t.unknown)}</dd></div>
-          <div><dt>${esc(t.time)}</dt><dd>${confirmed ? h`${esc(confirmed)} <small class="muted">(${esc(t.time_confirmed)})</small>` : h`${esc(t.time_ask)} <a href="${esc(ctx.url('pyetje'))}#faq-rezultatet">${esc(u.more)}</a>`}</dd></div>
-        </dl>
-        <p class="test-guide"><a class="link" href="${esc(ctx.url('pergatitja'))}">${esc(t.prep_guide)}${icon('arrow-right', { size: 16 })}</a></p>
+        <ol class="test-path">
+          <li><span class="tile tile-sun">${icon(/esëll|agjërim|pa ngrënë|pa ushqim|fasting|without food|nüchtern|ohne nahrung/i.test(x.p ?? '') ? 'utensils-crossed' : 'clipboard-list', { size: 22 })}</span><div><h3>${esc(t.path_1)}</h3><p>${esc(x.p || t.unknown)}</p><p><a class="link" href="${esc(ctx.url('pergatitja'))}">${esc(t.prep_guide)}${icon('arrow-right', { size: 16 })}</a></p></div></li>
+          <li><span class="tile tile-rose">${icon(sampleIcon(x), { size: 22 })}</span><div><h3>${esc(t.path_2)}</h3><p><strong>${esc(t.sample)}:</strong> ${esc(x.sp || x.co || t.unknown)}</p>${x.sp && x.co && x.co !== x.sp && h`<p><strong>${esc(t.collection)}:</strong> ${esc(x.co)}</p>`}</div></li>
+          <li><span class="tile tile-brand">${icon('stethoscope', { size: 22 })}</span><div><h3>${esc(t.path_3)}</h3><p><strong>${esc(t.time)}:</strong> ${confirmed ? h`${esc(confirmed)} <small class="muted">(${esc(t.time_confirmed)})</small>` : esc(t.time_ask)}</p><p><a class="link" href="${esc(ctx.url('rezultatet'))}">${esc(t.read)}${icon('arrow-right', { size: 16 })}</a></p></div></li>
+        </ol>
 
         ${x.m?.length ? h`<h2 class="group-title" id="h-incl">${esc(t.includes)} <span class="muted">(${x.m.length})</span></h2>
         <ul class="test-comp">${x.m.map((m, i) => {

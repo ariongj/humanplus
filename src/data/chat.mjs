@@ -37,7 +37,7 @@ export const CHAT = dict('chat', {
     contact: 'Na telefononi ose na shkruani — recepsioni ju përgjigjet gjatë orarit të punës.',
     follow: 'Na ndiqni',
     list_btn: 'Hap listën time',
-    interpret: 'Rezultatet i shpjegon mjeku që i ka kërkuar analizat — këtu nuk mund t’i interpretoj. Nëse dëshironi, rezervoni një konsultë me mjekun.',
+    interpret: 'Rezultatet i shpjegon mjeku që i ka kërkuar analizat — këtu nuk mund t’i interpretoj. Si lexohet një fletë rezultatesh në përgjithësi, e gjeni në faqen “Si lexohet rezultati”.',
     emergency: 'Nëse është urgjencë, telefononi menjëherë 112 (ambulanca: 194) ose shkoni në urgjencën më të afërt. Kjo bisedë nuk është për urgjenca.',
     call_112: 'Thirr 112',
     call_194: 'Thirr 194',
@@ -99,7 +99,7 @@ export const CHAT = dict('chat', {
     contact: 'Call or write to us — reception answers during opening hours.',
     follow: 'Follow us',
     list_btn: 'Open my list',
-    interpret: 'Your results are explained by the doctor who ordered the tests — I can’t interpret them here. If you like, book a consultation with one of our doctors.',
+    interpret: 'Your results are explained by the doctor who ordered the tests — I can’t interpret them here. The page “Reading your results” shows how to read a lab report in general.',
     emergency: 'If this is an emergency, call 112 now (ambulance: 194) or go to the nearest emergency department. This chat is not for emergencies.',
     call_112: 'Call 112',
     call_194: 'Call 194',
@@ -161,7 +161,7 @@ export const CHAT = dict('chat', {
     contact: 'Rufen Sie uns an oder schreiben Sie uns — die Rezeption antwortet während der Öffnungszeiten.',
     follow: 'Folgen Sie uns',
     list_btn: 'Meine Liste öffnen',
-    interpret: 'Ihre Ergebnisse erklärt Ihnen die Ärztin oder der Arzt, die oder der die Analysen angefordert hat — hier kann ich sie nicht deuten. Gern können Sie eine Beratung bei uns buchen.',
+    interpret: 'Ihre Ergebnisse erklärt Ihnen die Ärztin oder der Arzt, die oder der die Analysen angefordert hat — hier kann ich sie nicht deuten. Wie man einen Befund allgemein liest, zeigt die Seite „Befund verstehen“.',
     emergency: 'Wenn es ein Notfall ist, rufen Sie sofort 112 an (Rettungsdienst: 194) oder gehen Sie in die nächste Notaufnahme. Dieser Chat ist nicht für Notfälle gedacht.',
     call_112: '112 anrufen',
     call_194: '194 anrufen',
@@ -199,9 +199,9 @@ export const CHAT = dict('chat', {
 // matches that phrase anywhere; entries of up to three letters match whole words only ("hi" is not "hiv"). Checked in this order; emergency and result questions come first.
 export const INTENTS = {
   emergency: ['urgjen', 'emergjen', 'ambulanc', 'emergency', 'urgent', 'notfall', 'notarzt', 'rettungsdienst', 'dhimbje gjoks', 'dhimbje ne gjoks', 'chest pain', 'brustschmerz', 'nuk marr frym', 'can t breathe', 'cannot breathe', 'atemnot', 'humbi vetedij', 'unconscious', 'bewusstlos', 'helfen sie mir'],
-  // a result word together with a "what does it mean" word
-  result: ['rezultat', 'result', 'ergebnis', 'befund', 'vlera', 'vlerat', 'value', 'wert', 'werte'],
-  meaning: ['normal', 'larte', 'ulet', 'rritur', 'high', 'low', 'raised', 'elevated', 'hoch', 'niedrig', 'erhoht', 'interpret', 'domethen', 'do te thote', 'mean', 'bedeut', 'shqetes', 'worried', 'sorge', 'rrezik', 'danger', 'gefahr', 'diagnoz', 'diagnos', 'semundj', 'disease', 'krankheit', 'kancer', 'cancer', 'krebs'],
+  // a result word (or a number: "my glucose is 7.4") together with a "what does it mean" word
+  result: ['rezultat', 'result', 'ergebnis', 'befund', 'vlera', 'vlerat', 'value', 'wert', 'werte', 'laborwert', 'blutwert', 'lab report'],
+  meaning: ['normal', 'larte', 'ulet', 'rritur', 'high', 'low', 'raised', 'elevated', 'hoch', 'niedrig', 'erhoht', 'interpret', 'domethen', 'do te thote', 'mean', 'bedeut', 'shqetes', 'worried', 'sorge', 'rrezik', 'danger', 'gefahr', 'diagnoz', 'diagnos', 'semundj', 'disease', 'krankheit', 'kancer', 'cancer', 'krebs', 'keq', 'bad', 'schlimm', 'schlecht', 'lexo', 'lexu', 'kupto', 'kuptu', 'how to read', 'read my', 'read the', 'read a', 'understand', 'lesen', 'liest', 'versteh'],
   hours: ['orar', 'hapur', 'mbyll', 'punoni', 'open', 'opening', 'hours', 'close', 'closed', 'offnungszeit', 'geoffnet', 'offen', 'geschlossen', 'sot', 'today', 'heute', 'neser', 'tomorrow', 'morgen', 'shtun', 'saturday', 'samstag', 'diel', 'sunday', 'sonntag', 'festa', 'holiday', 'feiertag'],
   where: ['adres', 'ku ndodh', 'ku gjend', 'ku jeni', 'ku eshte', 'lokacion', 'vendndodh', 'hart', 'map', 'maps', 'where', 'address', 'location', 'direction', 'find you', 'wo ', 'adresse', 'karte', 'anfahrt', 'rruga', 'parking', 'parkim', 'parkplatz'],
   contact: ['telefon', 'numr', 'numer', 'thirr', 'kontakt', 'email', 'e mail', 'whatsapp', 'viber', 'call', 'phone', 'contact', 'anruf', 'nummer', 'instagram', 'tiktok', 'facebook', 'njeri', 'operator', 'recepsion', 'mensch', 'rezeption', 'empfang'],
@@ -232,6 +232,7 @@ export const SERVICE_WORDS = {
 // Left out when the rest of a question is used as a test name ("sa kushton vitamina D" → "vitamina d").
 export const STOP = [
   'a', 'e', 'i', 'te', 'ta', 'ti', 'tu', 'per', 'ne', 'dhe', 'me', 'nje', 'si', 'cfare', 'cka', 'ca', 'sa', 'ku', 'kur', 'eshte', 'jane', 'kam', 'kemi', 'keni', 'mund', 'dua', 'deshiroj', 'duhet', 'bej', 'beni', 'bejne', 'ju', 'juaj', 'ime', 'im', 'mua', 'na', 'nga', 'ose', 'apo', 'por', 'po', 'jo', 'qe', 'se', 'kjo', 'ky', 'analiz', 'analiza', 'analizat', 'analizen', 'analizes', 'test', 'testi', 'testin', 'ju lutem',
-  'the', 'an', 'is', 'are', 'do', 'does', 'you', 'your', 'for', 'of', 'to', 'in', 'on', 'with', 'how', 'what', 'when', 'can', 'tests', 'have', 'need', 'want', 'my', 'me', 'please', 'it', 'there', 'any', 'about', 'much', 'many',
-  'der', 'die', 'das', 'ein', 'eine', 'einen', 'ist', 'sind', 'ich', 'sie', 'fur', 'mit', 'wie', 'was', 'wann', 'kann', 'analyse', 'brauche', 'haben', 'mein', 'meine', 'bitte', 'es', 'gibt', 'und', 'oder', 'viel',
+  'marr', 'merr', 'marrim', 'merren', 'dalin', 'dale', 'gati', 'zgjat', 'zgjasin',
+  'the', 'an', 'is', 'are', 'do', 'does', 'you', 'your', 'for', 'of', 'to', 'in', 'on', 'with', 'how', 'what', 'when', 'can', 'tests', 'have', 'need', 'want', 'my', 'me', 'please', 'it', 'there', 'any', 'about', 'much', 'many', 'get', 'ready', 'receive', 'come', 'long', 'take',
+  'der', 'die', 'das', 'ein', 'eine', 'einen', 'ist', 'sind', 'ich', 'sie', 'fur', 'mit', 'wie', 'was', 'wann', 'kann', 'analyse', 'brauche', 'haben', 'mein', 'meine', 'bitte', 'es', 'gibt', 'und', 'oder', 'viel', 'bekomme', 'bekommen', 'erhalte', 'erhalten', 'fertig', 'dauert', 'dauern', 'lange',
 ];

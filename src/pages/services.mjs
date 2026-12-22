@@ -3,6 +3,7 @@ import { SERVICES, LAB, SPECIALISTS } from '../data/services.mjs';
 import { UI } from '../data/ui.mjs';
 import { esc, h, icon, brand, dict, L } from '../lib/html.mjs';
 import { SERVICE_PHOTOS } from '../data/photos.mjs';
+import { photo } from '../lib/photo.mjs';
 import { pageHero, sectionHead, serviceCard, testRow, ctaBand, TEST_BY_ID } from '../lib/parts.mjs';
 import { serviceStaff } from './team.mjs';
 
@@ -97,25 +98,25 @@ const T = dict('services', {
 const isLab = (s) => s.group === 'lab';
 
 /** The card that closes the specialist group: more specialties are coming (the clinic's own words). */
-export function soonCard(ctx) {
+/** "More specialties are coming" — the clinic's own words; a line under the specialists, not a service of its own. */
+function soonLine(ctx) {
   const t = T[ctx.lang];
-  return h`<li class="svc svc-soon reveal"><div class="svc-soon-in">
-    <span class="svc-top"><span class="tile">${icon('sparkles', { size: 26 })}</span></span>
-    <h3>${esc(t.soon)}</h3>
-    <p>${esc(t.soon_text)}</p>
-    <a class="svc-more" href="${esc(ctx.url('kontakt'))}">${esc(t.soon_cta)}${icon('arrow-right', { size: 18 })}</a>
-  </div></li>`;
+  return h`<p class="svc-soon reveal">${icon('sparkles', { size: 22 })}<span><strong>${esc(t.soon)}.</strong> ${esc(t.soon_text)}</span><a class="link" href="${esc(ctx.url('kontakt'))}">${esc(t.soon_cta)}${icon('arrow-right', { size: 18 })}</a></p>`;
 }
 
-/** The two groups — Laboratori (its modules) and the specialist services — as on /sherbimet/ and the home page. */
+/**
+ * The two groups — Laboratori (its modules, in one panel) and the specialist services (with their photo or scene) —
+ * as on /sherbimet/ and the home page. `extra` = HTML after them.
+ */
 export function serviceGroups(ctx, { extra = '', heading = 'h2' } = {}) {
   const t = T[ctx.lang];
-  // the grid takes as many columns as the group has cards (up to five), so no row is left half empty
-  const group = (id, title, text, list, more = []) => h`<div class="svc-group" id="${id}">
+  const group = (id, title, text, cards, after = '') => h`<div class="svc-group" id="${id}">
     <div class="svc-group-head"><${heading} class="group-title">${esc(title)}</${heading}><p>${esc(text)}</p></div>
-    <ul class="svc-grid svc-grid-${Math.min(list.length + more.length, 5)}">${list.map((s, i) => serviceCard(ctx, s, i))}${more.join('')}</ul>
+    <ul class="svc-list svc-list-${id}">${cards}</ul>
+    ${after}
   </div>`;
-  return group('laboratori', t.lab_group, t.lab_text, LAB) + group('specialistet', t.doc_group, t.doc_text, SPECIALISTS, [soonCard(ctx), ...(extra ? [extra] : [])]);
+  return group('laboratori', t.lab_group, t.lab_text, LAB.map((s) => serviceCard(ctx, s)))
+    + group('specialistet', t.doc_group, t.doc_text, SPECIALISTS.map((s) => serviceCard(ctx, s, { pic: photo(ctx, `sherbim-${s.slug}`, { fallback: SERVICE_PHOTOS[s.slug], decorative: true, sizes: '(min-width: 880px) 30vw, 130px' }) })), soonLine(ctx) + extra);
 }
 
 export function servicesPage(ctx) {

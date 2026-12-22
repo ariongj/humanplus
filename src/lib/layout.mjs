@@ -202,6 +202,7 @@ function footer(ctx) {
           <li><a href="${esc(ctx.url('analizat'))}">${esc(t.nav_tests)}</a></li>
           <li><a href="${esc(ctx.url('paketat'))}">${esc(t.nav_panels)}</a></li>
           <li><a href="${esc(ctx.url('pergatitja'))}">${esc(t.nav_prep)}</a></li>
+          <li><a href="${esc(ctx.url('rezultatet'))}">${esc(t.nav_results)}</a></li>
         </ul>
         <h2 class="mt">${esc(t.footer_centre)}</h2>
         <ul>

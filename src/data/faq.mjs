@@ -45,6 +45,7 @@ export const FAQ = [
   {
     id: 'rezultatet',
     home: true,
+    link: ['rezultatet', 'nav_results'],
     q: { sq: 'Kur dhe si i marr rezultatet?', en: 'When and how do I get my results?', de: 'Wann und wie erhalte ich meine Ergebnisse?' },
     a: {
       sq: 'Koha varet nga analiza: shumica e analizave të gjakut janë më të shpejta se kulturat mikrobiologjike, të cilat kërkojnë disa ditë. Kur jepni mostrën, stafi ju tregon kur dhe si t’i merrni rezultatet.',

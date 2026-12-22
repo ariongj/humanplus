@@ -10,6 +10,7 @@ import { labBackground } from '../lib/labbg.mjs';
 import { sectionHead, panelCard, testSearch, ctaBand, faqList, shortName, centreGallery, miniMap } from '../lib/parts.mjs';
 import { serviceGroups } from './services.mjs';
 import { finderTeaser } from '../lib/finder.mjs';
+import { sampleJourney } from '../lib/explain.mjs';
 import { photo } from '../lib/photo.mjs';
 
 const T = dict('home', {
@@ -59,17 +60,11 @@ const T = dict('home', {
     in_title: 'Mjekë dhe laborator *nën një çati*.',
     in_text: 'Nga recepsioni te marrja e mostrës, laboratori dhe kabinetet e specialistëve — gjithçka në të njëjtën ndërtesë në Rruga B, pa u endur nga një adresë në tjetrën.',
     in_about: 'Rreth qendrës',
-    how_eyebrow: 'Si funksionon',
-    how_title: 'Tre hapa, *pa pritje* të panevojshme.',
-    how1_t: 'Rezervoni',
-    how1_d: 'Me telefon, në WhatsApp ose online. Recepsioni ju kthen përgjigje dhe e konfirmon orën.',
-    how2_t: 'Përgatituni',
-    how2_d: 'Shikoni nëse duhet të vini esëll dhe si merret mostra. Sillni dokumentin e identifikimit dhe analizat e mëparshme.',
-    how3_t: 'Vizita dhe rezultatet',
-    how3_d: 'Mjeku ju viziton ose merret mostra. Stafi ju tregon kur dhe si i merrni rezultatet.',
-    how3_link: 'Kur merren rezultatet?',
+    way_eyebrow: 'Rruga e mostrës',
+    way_title: 'Nga një pikë gjaku te *përgjigjja*.',
+    way_text: 'Çfarë ndodh me epruvetën tuaj pasi jepni gjak? Ndiqeni hap pas hapi.',
     visit_eyebrow: 'Na vizitoni',
-    visit_title: 'Në Rruga B, *Prishtinë*.',
+    visit_title: 'Në Rruga B, *Prishtinë*.',
     visit_text: 'Gjashtë ditë në javë, nga ora 07:30 — që të vini para punës ose shkollës.',
     visit_map: 'Hap hartën',
     visit_write: 'Na shkruani',
@@ -125,17 +120,11 @@ const T = dict('home', {
     in_title: 'Doctors and laboratory *under one roof*.',
     in_text: 'From reception to sample collection, the laboratory and the specialists’ rooms — all in the same building on Rruga B, with no need to go from one address to another.',
     in_about: 'About the centre',
-    how_eyebrow: 'How it works',
-    how_title: 'Three steps, *no needless* waiting.',
-    how1_t: 'Book',
-    how1_d: 'By phone, on WhatsApp or online. Reception replies and confirms the time.',
-    how2_t: 'Prepare',
-    how2_d: 'Check whether to come fasting and how the sample is taken. Bring your ID and earlier results.',
-    how3_t: 'Visit and results',
-    how3_d: 'The doctor sees you or the sample is taken. The staff tell you when and how to collect your results.',
-    how3_link: 'When are results ready?',
+    way_eyebrow: 'The journey of a sample',
+    way_title: 'From a drop of blood to *an answer*.',
+    way_text: 'What happens to your tube after you give blood? Follow it step by step.',
     visit_eyebrow: 'Visit us',
-    visit_title: 'On Rruga B, *Prishtina*.',
+    visit_title: 'On Rruga B, *Prishtina*.',
     visit_text: 'Six days a week, from 07:30 — so you can come before work or school.',
     visit_map: 'Open the map',
     visit_write: 'Write to us',
@@ -191,17 +180,11 @@ const T = dict('home', {
     in_title: 'Ärzte und Labor *unter einem Dach*.',
     in_text: 'Von der Rezeption über die Probenentnahme bis zum Labor und den Sprechzimmern der Fachärzte — alles im selben Gebäude in der Rruga B, ohne Wege von einer Adresse zur nächsten.',
     in_about: 'Über das Zentrum',
-    how_eyebrow: 'So funktioniert es',
-    how_title: 'Drei Schritte, *ohne unnötiges* Warten.',
-    how1_t: 'Buchen',
-    how1_d: 'Telefonisch, per WhatsApp oder online. Die Rezeption antwortet Ihnen und bestätigt die Uhrzeit.',
-    how2_t: 'Vorbereiten',
-    how2_d: 'Prüfen Sie, ob Sie nüchtern kommen sollen und wie die Probe entnommen wird. Bringen Sie Ihren Ausweis und frühere Befunde mit.',
-    how3_t: 'Besuch und Ergebnisse',
-    how3_d: 'Die Ärztin oder der Arzt untersucht Sie, oder die Probe wird entnommen. Das Team sagt Ihnen, wann und wie Sie Ihre Ergebnisse erhalten.',
-    how3_link: 'Wann liegen die Ergebnisse vor?',
+    way_eyebrow: 'Der Weg einer Probe',
+    way_title: 'Von einem Tropfen Blut zur *Antwort*.',
+    way_text: 'Was passiert mit Ihrem Röhrchen, nachdem Sie Blut abgegeben haben? Folgen Sie ihm Schritt für Schritt.',
     visit_eyebrow: 'Besuchen Sie uns',
-    visit_title: 'In der Rruga B, *Prishtina*.',
+    visit_title: 'In der Rruga B, *Prishtina*.',
     visit_text: 'Sechs Tage pro Woche, ab 07:30 Uhr — damit Sie vor der Arbeit oder der Schule kommen können.',
     visit_map: 'Karte öffnen',
     visit_write: 'Schreiben Sie uns',
@@ -283,15 +266,14 @@ export function homePage(ctx) {
       </div>
       <div class="svc-groups">${serviceGroups(ctx, {
         heading: 'h3',
-        extra: h`<li class="svc svc-help reveal"><div class="svc-help-in">
-          <span class="tile">${icon('message-circle-question', { size: 22 })}</span>
-          <h3>${esc(t.svc_help)}</h3>
-          <p>${esc(t.svc_help_text)}</p>
+        extra: h`<div class="svc-help reveal">
+          <span class="tile">${icon('message-circle-question', { size: 24 })}</span>
+          <div class="svc-help-text"><h3>${esc(t.svc_help)}</h3><p>${esc(t.svc_help_text)}</p></div>
           <div class="svc-help-actions">
             <a class="btn btn-wa btn-sm" href="${esc(ctx.wa())}" target="_blank" rel="noopener">${brand('whatsapp', { size: 16 })}WhatsApp</a>
             <a class="btn btn-light btn-sm" href="${esc(ctx.url('rezervo'))}">${icon('calendar-check', { size: 16 })}${esc(u.book_short)}</a>
           </div>
-        </div></li>`,
+        </div>`,
       })}</div>
     </div>
   </section>`;
@@ -336,7 +318,7 @@ export function homePage(ctx) {
         ${sectionHead({ eyebrow: t.pan_eyebrow, title: t.pan_title, text: t.pan_text, id: 'h-pan' })}
         <a class="btn btn-outline" href="${esc(ctx.url('paketat'))}">${esc(t.pan_all.replace('{n}', PANELS.length))}${icon('arrow-right', { size: 18 })}</a>
       </div>
-      <div class="panel-grid">${HOME_PANELS.map((id) => panelCard(ctx, PANELS.find((p) => p.id === id)))}</div>
+      <div class="panel-grid panel-swipe">${HOME_PANELS.map((id) => panelCard(ctx, PANELS.find((p) => p.id === id)))}</div>
       ${finderTeaser(ctx)}
       <div class="panel-more"><span>${esc(t.pan_more)}</span><ul>${PANELS.filter((p) => !HOME_PANELS.includes(p.id)).map((p) => h`<li><a class="chip chip-link" href="${esc(ctx.url('paketat'))}#paketa-${p.id}">${esc(L(p.name, lang))}</a></li>`)}</ul></div>
     </div>
@@ -364,28 +346,14 @@ export function homePage(ctx) {
     </div>
   </section>`;
 
-  const how = h`<section class="section" aria-labelledby="h-how">
+  const way = h`<section class="section section-white" aria-labelledby="h-way">
     <div class="wrap">
-      ${sectionHead({ eyebrow: t.how_eyebrow, title: t.how_title, id: 'h-how', center: true })}
-      <ol class="steps">
-        ${[
-          ['calendar-check', t.how1_t, t.how1_d, 'rezervo'],
-          ['clipboard-list', t.how2_t, t.how2_d, 'pergatitja'],
-          ['stethoscope', t.how3_t, t.how3_d, 'pyetje#faq-rezultatet'],
-        ].map(
-          ([ic, title, d, path], i) => h`<li class="step reveal">
-            <span class="step-num">${String(i + 1).padStart(2, '0')} <span>/ 03</span></span>
-            <span class="tile tile-brand">${icon(ic, { size: 24 })}</span>
-            <h3>${esc(title)}</h3>
-            <p>${esc(d)}</p>
-            <a class="link" href="${esc(path.includes('#') ? ctx.url(path.split('#')[0]) + '#' + path.split('#')[1] : ctx.url(path))}">${esc([u.book, u.prep_link, t.how3_link][i])}${icon('arrow-right', { size: 16 })}</a>
-          </li>`,
-        )}
-      </ol>
+      ${sectionHead({ eyebrow: t.way_eyebrow, title: t.way_title, text: t.way_text, id: 'h-way' })}
+      ${sampleJourney(ctx)}
     </div>
   </section>`;
 
-  const visit = h`<section class="section section-tint" aria-labelledby="h-visit">
+  const visit = h`<section class="section" aria-labelledby="h-visit">
     <div class="wrap visit-in">
       <div>
         ${sectionHead({ eyebrow: t.visit_eyebrow, title: t.visit_title, text: t.visit_text, id: 'h-visit' })}
@@ -407,13 +375,13 @@ export function homePage(ctx) {
     </div>
   </section>`;
 
-  const faq = h`<section class="section" aria-labelledby="h-faq">
+  const faq = h`<section class="section section-tint" aria-labelledby="h-faq">
     <div class="wrap faq-in">
       <div>
         ${sectionHead({ eyebrow: t.faq_eyebrow, title: t.faq_title, id: 'h-faq' })}
         <a class="btn btn-outline" href="${esc(ctx.url('pyetje'))}">${esc(t.faq_all)}${icon('arrow-right', { size: 18 })}</a>
       </div>
-      ${faqList(FAQ.filter((f) => f.home), lang)}
+      ${faqList(FAQ.filter((f) => f.home), ctx)}
     </div>
   </section>`;
 
@@ -422,7 +390,7 @@ export function homePage(ctx) {
     title: t.title,
     description: t.description,
     jsonld: [ctx.clinicJsonLd(), ctx.websiteJsonLd()],
-    body: hero + quick + services + inside + lab + panels + kids + how + visit + faq + ctaBand(ctx, { title: t.cta_title, text: t.cta_text }),
+    body: hero + quick + services + way + inside + lab + panels + kids + visit + faq + ctaBand(ctx, { title: t.cta_title, text: t.cta_text }),
   };
 }
 

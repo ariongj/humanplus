@@ -352,7 +352,7 @@ export function faqPage(ctx) {
     '@type': 'FAQPage',
     mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: L(f.q, lang), acceptedAnswer: { '@type': 'Answer', text: L(f.a, lang) } })),
   };
-  const body = h`<section class="section section-tight"><div class="wrap"><div class="narrow">${faqList(FAQ, lang)}</div></div></section>`;
+  const body = h`<section class="section section-tight"><div class="wrap"><div class="narrow">${faqList(FAQ, ctx)}</div></div></section>`;
   return {
     id: 'faq',
     title: `${t.faq_title} · ${SITE.name}`,

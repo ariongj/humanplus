@@ -186,7 +186,7 @@ export function prepPage(ctx) {
         <ul class="ticks">${[t.b1, t.b2, t.b3].map((k) => h`<li>${icon('circle-check', { size: 20 })}<span>${esc(k)}</span></li>`)}</ul>
       </div>
     </div>
-    <div class="wrap"><p class="note">${icon('info', { size: 18 })}<span>${esc(t.disclaimer)}</span></p></div>
+    <div class="wrap"><p class="note">${icon('info', { size: 18 })}<span>${esc(t.disclaimer)}</span></p><p><a class="link" href="${esc(ctx.url('rezultatet'))}">${esc(u.nav_results)}${icon('arrow-right', { size: 16 })}</a></p></div>
   </section>`;
   return {
     id: 'prep',

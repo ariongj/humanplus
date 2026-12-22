@@ -23,6 +23,7 @@ import { privacyPage } from '../src/pages/privacy.mjs';
 import { aboutPage, contactPage, faqPage, notFoundPage } from '../src/pages/centre.mjs';
 import { sceneFiles, photoFiles, PHOTO_DIR } from '../src/lib/photo.mjs';
 import { TEST_ROUTES } from '../src/pages/test.mjs';
+import { resultsPage } from '../src/pages/results.mjs';
 import { teamPage, TEAM_ROUTES, SAMPLES } from '../src/pages/team.mjs';
 import { chatData } from '../src/lib/chat.mjs';
 import { UI } from '../src/data/ui.mjs';
@@ -86,6 +87,7 @@ const ROUTES = [
   ['analizat', testsPage],
   ['paketat', panelsPage],
   ['pergatitja', prepPage],
+  ['rezultatet', resultsPage],
   ['rezervo', bookingPage],
   ['rreth-nesh', aboutPage],
   ['kontakt', contactPage],
@@ -179,7 +181,7 @@ for (const f of photoFiles()) {
 }
 copyDir(path.join(ROOT, 'src/static'), DIST);
 // The stylesheet refers to fonts relatively ("fonts/…"), so it works under any base path.
-const version = crypto.createHash('sha1').update(['src/assets/site.css', 'src/assets/site.js', 'src/assets/catalogue.js', 'src/assets/chat.js', 'src/assets/finder.js', 'src/assets/map-preview.svg', 'src/data/catalogue.json', 'src/data/catalogue-translations.json'].filter((f) => fs.existsSync(path.join(ROOT, f))).map(read).join('')).digest('hex').slice(0, 8);
+const version = crypto.createHash('sha1').update(['src/assets/site.css', 'src/assets/site.js', 'src/assets/catalogue.js', 'src/assets/chat.js', 'src/assets/finder.js', 'src/assets/explain.js', 'src/assets/map-preview.svg', 'src/data/catalogue.json', 'src/data/catalogue-translations.json'].filter((f) => fs.existsSync(path.join(ROOT, f))).map(read).join('')).digest('hex').slice(0, 8);
 // Brand font: when the licensed Pangram files are in src/assets/fonts/pangram/ (e.g. Pangram-Regular.woff2,
 // Pangram-Bold.woff2 …), write their @font-face rules into the stylesheet; otherwise Outfit is used.
 {

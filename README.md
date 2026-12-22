@@ -38,12 +38,13 @@ links such as `/en/sherbim/pediatri/` keep working.
 
 | Page | Address | What it does |
 | --- | --- | --- |
-| Ballina / Home | `/` | hero with a doctor and the lab, test search and live opening status; quick actions, services, inside the centre (lab, sample room, paediatrics, specialists, reception), lab, check-ups, paediatrics, how it works, hours, FAQ |
+| Ballina / Home | `/` | hero with a doctor and the lab, test search and live opening status; quick actions, services, the journey of a sample (see [The explainers](#the-explainers)), inside the centre (lab, sample room, paediatrics, specialists, reception), lab, check-ups, paediatrics, hours, FAQ |
 | Shërbimet / Services | `/sherbimet/` | the laboratory's five modules, then the specialist services |
 | Service pages | `/sherbim/<slug>/` | a picture, what it offers, its most requested tests (add to list) and a link to its catalogue category, book / WhatsApp / call |
 | Analizat / Lab tests | `/analizat/` | the full catalogue: search (Albanian, Serbian, abbreviations), 20 categories, details (description, sample, preparation, components), "Add" to *My list* |
 | Paketat / Check-ups | `/paketat/` | 20 panels in four groups — general (basic, children, women, men 40+, vitamins); sugar, heart and organs (diabetes, heart, thyroid, kidneys, liver, anaemia, bones, stomach & bowel); immunity, joints and allergies (autoimmune, joints & rheumatism, allergy); hormones, pregnancy and procedures (female hormones / PCOS, pregnancy first check, before surgery, hepatitis / HIV / syphilis) — add a whole panel or ask the price |
 | Përgatitja / Preparation | `/pergatitja/` | fasting, morning tests, cycle-day hormones, PSA, urine, stool, swabs, children, samples from home |
+| Si lexohet rezultati / Reading your results | `/rezultatet/` | an invented lab report explained part by part, a value to move through its range, what changes a result, five questions for the doctor, sources |
 | Rezervo / Book | `/rezervo/` | booking request: service → day → time → details → WhatsApp, Viber or e-mail |
 | Rreth nesh / About | `/rreth-nesh/` | since 2011, BAKTOLAB, the team (specialists, lab technicians, nurses) with a link to the staff page, inside the centre, how they work |
 | Stafi / Our team | `/stafi/` | in the header menu: the doctors and staff by group (doctors, laboratory, nurses, reception); until the clinic sends the profiles, a note that they are being prepared, with phone and WhatsApp — on the preview, fictional sample profiles instead (see [Staff](#staff)) |
@@ -55,7 +56,7 @@ The services follow the clinic's own list (November 2026, handwritten note "Labo
 
 - **Laboratori** – five modules, each with its page: Hematologji, Biokimi, Hormone, Imunologji and Mikrobiologji
   (with parazitologji and mikologji).
-- **Shërbimet specialistike** – Pediatri, Gjinekologji, Endokrinologji, and a card saying more specialties are coming
+- **Shërbimet specialistike** – Pediatri, Gjinekologji, Endokrinologji, and a line saying more specialties are coming
   ("si dhe drejtime të tjera në ardhje në Human+"; no page of its own, it points to the contact page).
 
 The services page and the home page show the two groups in that order (`serviceGroups()` in `src/pages/services.mjs`).
@@ -115,9 +116,25 @@ and illustrated portraits (the receptionist has none, to show the initials). The
 4. On phones: a **Telefono / WhatsApp / Rezervo** bar at the bottom. On larger screens: a WhatsApp button that appears
    after the first screen.
 5. **Pyetni asistentin** – the site assistant (see [The site assistant](#the-site-assistant)): a round button above
-   the phone bar, a labelled button at the bottom right on larger screens.
+   the phone bar and at the bottom right on larger screens; the label appears from 1640 px, where the page margin has
+   room for it.
 
 Statuses always use text + a dot, never colour alone. Visitors who prefer reduced motion get no animations.
+Changing page fades from one to the next with the header in place, in browsers that support it.
+
+### The explainers
+
+A picture that follows its steps: on a computer it stays in view and changes while the steps scroll past; on a phone the
+steps are cards to swipe. Numbered buttons jump to a step. Without JavaScript all steps are simply listed. Built by
+`explainer()` in `src/lib/explain.mjs`, behaviour in `src/assets/explain.js` (no storage, no requests), used for:
+
+- **The journey of a sample** (home, `sampleJourney()`): preparing, giving the sample, separating, analysing, the result.
+  One test tube, drawn as SVG; the five states are in `src/assets/site.css` under `[data-step='1']` … `[data-step='5']`.
+- **The parts of a lab report** (`/rezultatet/`, `src/pages/results.mjs`): name, result, unit, reference values, the ↑ ↓
+  mark. The report is invented and says so (*Shembull, vlera të trilluara*; tests called A–D), so nobody compares a real
+  value with it. The page explains reports in general and never says what a visitor's own value means.
+
+Each test page also shows its path in three steps – before, at the centre, after – from the catalogue's own data.
 
 ## How "Lista ime" (my test list) works
 
@@ -426,6 +443,8 @@ before launch – stock people must never be presented as Human+ staff (no names
 | `src/assets/catalogue.js` | the catalogue page: loads `assets/catalogue.json`, search, categories, details, Add buttons |
 | `src/data/chat.mjs`, `src/lib/chat.mjs`, `src/assets/chat.js` | the site assistant: texts and keywords, its data file per language, the chat itself |
 | `src/assets/map-preview.svg` | the illustrated preview of the mini map (not the real streets) |
+| `src/lib/explain.mjs`, `src/assets/explain.js` | the explainers: a picture that follows its steps, and the range slider (see [The explainers](#the-explainers)) |
+| `src/pages/results.mjs` | `/rezultatet/`, how to read a lab report |
 | `src/lib/finder.mjs`, `src/assets/finder.js` | “Cila paketë ju përshtatet?” on `/paketat/`: texts and markup, the rules that pick the check-ups |
 | `src/assets/og/og-sq.png`, `og-en.png` | the 1200 × 630 pictures WhatsApp / Facebook show when a link is shared |
 | `src/static/` | favicons and app icons, copied to the site root |
@@ -553,6 +572,15 @@ No prices, doctor names, ratings, reviews, certificates, result times, home visi
 none of them were published. No stock photos are used: the pictures are illustrations drawn for the site, with no real
 people, until the clinic's own photos are added.
 
+Sources of the general explanations:
+
+- Sample journey: blood is about 55 % plasma and 45 % red cells, with white cells and platelets under 1 %
+  ([MedlinePlus](https://medlineplus.gov/ency/anatomyvideos/000104.htm),
+  [American Red Cross](https://www.redcrossblood.org/donate-blood/how-to-donate/types-of-blood-donations/blood-components.html)).
+- Reading a report: [MedlinePlus, How to Understand Your Lab Results](https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/)
+  – ranges come from large groups of healthy people, differ by laboratory, age and sex, and a value outside them does not
+  by itself mean illness.
+
 ## What is placeholder / to confirm with the clinic
 
 - **Service texts** – Paediatrics follows the old site; the lab modules and the other specialist services describe
@@ -563,6 +591,9 @@ people, until the clinic's own photos are added.
   and German ones (`src/data/catalogue-translations.json`) are working translations of those. The 89 common tests
   and the 20 check-up panels are suggestions. The lab should mark what Human+ does in-house, sends out or does not offer.
 - **Preparation guide** – standard lab guidance; ask the lab manager to approve it.
+- **The explainers and `/rezultatet/`** – general patient education written for this site from the sources listed in
+  [Facts and sources](#facts-and-sources); a Human+ doctor should approve the texts. The drawing shows the usual way of a
+  blood sample, not the clinic's own equipment.
 - **German** – all German texts are working translations made for the site (formal *Sie*). Have a German-speaking
   doctor read the test pages, the *Good to know* notes and the preparation guide before launch.
 - **Brand values** – Green `#28cc63` is sampled from the brand book; Deep Green, Soft Grey and Calm Blue are close matches until the official hex codes are confirmed (see [Brand](#brand)). The brand font Pangram needs its licensed web-font files.
@@ -630,6 +661,9 @@ people, until the clinic's own photos are added.
 - whole-site pass (December 2026): 22 page types × 3 languages × 1440 / 1280 / 768 / 390 / 320 px, for both versions
   (660 page loads): no errors, failed requests, overflow, cut or touching button labels, or touch targets under 44 px;
   axe (WCAG 2.2 A/AA + best practice) 0 violations at 1440, 1280 and 390 px;
+- explainers and results page (December 2026): the scan above with 24 page types (720 page loads), 0 findings; 77 checks of
+  the steps (scroll at five screen sizes, swipe, keyboard, without JavaScript), the range slider and the links to
+  `/rezultatet/`; 28 questions to the assistant about results – own values are never explained, only sent to the doctor;
 - language menu (same page in the other language, on desktop and phone); catalogue search (Albanian, English,
   German, Serbian, abbreviations), categories, "show more", details, list across pages and tabs (and lists saved by the earlier version), panel add, booking validation, WhatsApp text, `.ics` time zone, contact form.
 

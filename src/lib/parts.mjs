@@ -65,17 +65,15 @@ export function sectionHead({ eyebrow, title, text = '', id = '', center = false
   </div>`;
 }
 
-export function serviceCard(ctx, s, i) {
+/** One service: an icon, or its picture when `pic` (HTML) is given. */
+export function serviceCard(ctx, s, { pic = '' } = {}) {
   const t = UI[ctx.lang];
   const name = L(s.name, ctx.lang);
-  return h`<li class="svc reveal">
-    <a class="svc-link" href="${esc(ctx.url(`sherbim/${s.slug}`))}">
-      <span class="svc-top"><span class="tile tile-${s.tone}">${icon(s.icon, { size: 26 })}</span><span class="svc-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></span>
-      <h3>${esc(name)}</h3>
-      <p>${esc(L(s.short, ctx.lang))}</p>
-      <span class="svc-more">${esc(t.more)}<span class="sr-only">: ${esc(name)}</span>${icon('arrow-right', { size: 18 })}</span>
-    </a>
-  </li>`;
+  return h`<li class="svc reveal"><a class="svc-link" href="${esc(ctx.url(`sherbim/${s.slug}`))}">
+      ${pic || h`<span class="tile tile-${s.tone}">${icon(s.icon, { size: 26 })}</span>`}
+      <div class="svc-body"><h3>${esc(name)}</h3><p>${esc(L(s.short, ctx.lang))}</p></div>
+      <span class="svc-more"><span>${esc(t.more)}<span class="sr-only">: ${esc(name)}</span></span>${icon('arrow-right', { size: 18 })}</span>
+    </a></li>`;
 }
 
 /** The "Add to my list" toggle (hidden without JS). */
@@ -177,9 +175,11 @@ export function ctaBand(ctx, { title, text }) {
   </section>`;
 }
 
-export function faqList(items, lang) {
+/** Questions that open; `link` on an item ([path, UI key]) adds "read more" under its answer. */
+export function faqList(items, ctx) {
+  const { lang } = ctx;
   return h`<div class="faq">${items.map(
-    (f) => h`<details class="faq-item reveal" id="faq-${f.id}"><summary><span>${esc(L(f.q, lang))}</span>${icon('chevron-down', { size: 20 })}</summary><div class="faq-a"><p>${esc(L(f.a, lang))}</p></div></details>`,
+    (f) => h`<details class="faq-item reveal" id="faq-${f.id}"><summary><span>${esc(L(f.q, lang))}</span>${icon('chevron-down', { size: 20 })}</summary><div class="faq-a"><p>${esc(L(f.a, lang))}</p>${f.link && h`<p><a class="link" href="${esc(ctx.url(f.link[0]))}">${esc(UI[lang][f.link[1]])}${icon('arrow-right', { size: 16 })}</a></p>`}</div></details>`,
   )}</div>`;
 }
 
