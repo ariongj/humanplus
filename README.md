@@ -120,7 +120,10 @@ and illustrated portraits (the receptionist has none, to show the initials). The
    room for it.
 
 Statuses always use text + a dot, never colour alone. Visitors who prefer reduced motion get no animations.
-Changing page fades from one to the next with the header in place, in browsers that support it.
+Changing page fades from one to the next with the header in place, in browsers that support it, and a page starts loading
+when its link is pointed at or touched (not with data saver on or on a 2G connection). The drawings behind the bands float
+everywhere; the liquid, bubbles and lines inside them move only on wide screens and only while in view, because that
+costs a repaint per frame.
 
 ### The explainers
 
@@ -664,6 +667,10 @@ Sources of the general explanations:
 - explainers and results page (December 2026): the scan above with 24 page types (720 page loads), 0 findings; 77 checks of
   the steps (scroll at five screen sizes, swipe, keyboard, without JavaScript), the range slider and the links to
   `/rezultatet/`; 28 questions to the assistant about results – own values are never explained, only sent to the doctor;
+- smoothness (December 2026, Chromium, processor slowed 4×): 60 frames per second without dropped frames while scrolling
+  the home, results and catalogue pages at 390 px and while the sample journey moves or is swiped; 17 taps and inputs
+  answered in 16–168 ms; the home page at rest uses under 1 ms of processor time per second on phones (85 before); a page
+  change on slow 4G shows the next page after about 370 ms (480 before);
 - language menu (same page in the other language, on desktop and phone); catalogue search (Albanian, English,
   German, Serbian, abbreviations), categories, "show more", details, list across pages and tabs (and lists saved by the earlier version), panel add, booking validation, WhatsApp text, `.ics` time zone, contact form.
 

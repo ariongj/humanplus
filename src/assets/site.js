@@ -116,8 +116,8 @@
   function openDialog(d, trigger) {
     if (!d || d.open) return;
     lastTrigger = trigger || document.activeElement;
+    document.documentElement.style.overflow = 'hidden'; // before showing it, so the page is laid out once
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
-    document.documentElement.style.overflow = 'hidden';
   }
   function closeDialog(d) {
     if (!d) return;
@@ -156,6 +156,41 @@
       if (alt) location.replace(alt.href);
     }
   })();
+
+  /* ---------- quick page changes: a page of this site starts loading when its link is pointed at or touched ---------- */
+  (function () {
+    var net = navigator.connection || {};
+    if (net.saveData || /2g/.test(net.effectiveType || '')) return;
+    var seen = {};
+    var wait = null;
+    function early(a) {
+      var url = a.href.split('#')[0];
+      if (seen[url] || url === location.href.split('#')[0]) return;
+      seen[url] = 1;
+      var l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = url;
+      document.head.appendChild(l);
+    }
+    function pageLink(e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      return a && a.origin === location.origin && a.target !== '_blank' && /\/$/.test(a.pathname) ? a : null;
+    }
+    document.addEventListener('mouseover', function (e) {
+      clearTimeout(wait);
+      var a = pageLink(e);
+      if (a) wait = setTimeout(function () { early(a); }, 70);
+    });
+    document.addEventListener('touchstart', function (e) { var a = pageLink(e); if (a) early(a); }, { passive: true });
+  })();
+
+  /* ---------- the drawings behind the bands move inside only while in view ---------- */
+  if ('IntersectionObserver' in window) {
+    var live = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('is-live', en.isIntersecting); });
+    });
+    $$('.lab-bg').forEach(function (el) { live.observe(el); });
+  }
 
   /* ---------- scroll reveal ---------- */
   if ('IntersectionObserver' in window) {
