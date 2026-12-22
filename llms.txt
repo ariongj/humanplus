@@ -22,6 +22,7 @@
 - [analizat](https://ariongj.github.io/humanplus/analizat/) · [en](https://ariongj.github.io/humanplus/en/analizat/) · [de](https://ariongj.github.io/humanplus/de/analizat/)
 - [paketat](https://ariongj.github.io/humanplus/paketat/) · [en](https://ariongj.github.io/humanplus/en/paketat/) · [de](https://ariongj.github.io/humanplus/de/paketat/)
 - [pergatitja](https://ariongj.github.io/humanplus/pergatitja/) · [en](https://ariongj.github.io/humanplus/en/pergatitja/) · [de](https://ariongj.github.io/humanplus/de/pergatitja/)
+- [rezultatet](https://ariongj.github.io/humanplus/rezultatet/) · [en](https://ariongj.github.io/humanplus/en/rezultatet/) · [de](https://ariongj.github.io/humanplus/de/rezultatet/)
 - [rezervo](https://ariongj.github.io/humanplus/rezervo/) · [en](https://ariongj.github.io/humanplus/en/rezervo/) · [de](https://ariongj.github.io/humanplus/de/rezervo/)
 - [rreth-nesh](https://ariongj.github.io/humanplus/rreth-nesh/) · [en](https://ariongj.github.io/humanplus/en/rreth-nesh/) · [de](https://ariongj.github.io/humanplus/de/rreth-nesh/)
 - [kontakt](https://ariongj.github.io/humanplus/kontakt/) · [en](https://ariongj.github.io/humanplus/en/kontakt/) · [de](https://ariongj.github.io/humanplus/de/kontakt/)

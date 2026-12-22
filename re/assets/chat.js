@@ -195,8 +195,8 @@
     row.insertBefore(list, row.firstChild);
     return f ? [p(f.a), row] : [p(T.fallback), row];
   }
-  function results() { var f = faqById('rezultatet'); return f ? [p(f.a)] : [p(T.fallback)]; }
-  function interpret() { return [p(T.interpret), actions([[T.book_btn, C.urls.book, 'calendar-check', 'main'], [T.call_btn, tel(), 'phone']])]; }
+  function results() { var f = faqById('rezultatet'); return f ? [p(f.a), actions([[T.read_btn, C.urls.results, 'clipboard-list']])] : [p(T.fallback)]; }
+  function interpret() { return [p(T.interpret), actions([[T.book_btn, C.urls.book, 'calendar-check', 'main'], [T.read_btn, C.urls.results, 'clipboard-list'], [T.call_btn, tel(), 'phone']])]; }
   function emergency() {
     var m = [p(T.emergency), actions([[T.call_112, 'tel:112', 'phone', 'main'], [T.call_194, 'tel:194', 'phone']])];
     m[0].className = 'chat-alert';
@@ -377,6 +377,8 @@
       used = used.concat(m);
       return m.length > 0;
     });
+    // "My glucose is 7.4, is that bad?": the visitor's own value, for a doctor to explain.
+    if (/(^|\s)\d+([.,]\d+)?(?![\d:])/.test(text) && matches(f, ws, I.meaning).length && !['hours', 'where', 'contact', 'book', 'price', 'prep', 'panels'].some(function (k) { return hit[k]; })) return { a: [interpret()], next: ['book', 'contact'] };
     var out = [];
     var next = [];
     if (hit.hours) { out.push(hours()); next.push('where', 'book'); }
@@ -476,7 +478,7 @@
     };
     if (C) start();
     else {
-      fetch(dlg.getAttribute('data-chat')).then(function (r) { return r.json(); }).then(function (d) { C = d; T = d.t; start(); }, function () {
+      fetch(dlg.getAttribute('data-chat')).then(function (r) { return r.json(); }).then(function (d) { C = d; T = d.t; start(); if (waiting) send(); }, function () {
         log.textContent = '';
         log.appendChild(el('p', 'chat-alert', document.documentElement.lang === 'sq' ? 'Biseda nuk u ngarkua.' : document.documentElement.lang === 'de' ? 'Der Chat wurde nicht geladen.' : 'The chat did not load.'));
       });
@@ -501,12 +503,18 @@
   });
   $('[data-chat-close]', dlg).addEventListener('click', close);
   $('[data-chat-restart]', dlg).addEventListener('click', function () { if (!C) return; session.clear(); greet(); input.focus(); });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!C) return;
+  // A question sent before the assistant's data has arrived goes out as soon as it has.
+  var waiting = false;
+  function send() {
     var v = input.value;
+    waiting = false;
     input.value = '';
     ask(v);
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!C) { waiting = true; return; }
+    send();
   });
   log.addEventListener('click', function (e) {
     var b = e.target.closest('[data-q]');
