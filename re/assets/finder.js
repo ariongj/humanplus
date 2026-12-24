@@ -107,8 +107,14 @@
     add.type = 'button';
     add.setAttribute('data-add-panel', p.t);
     add.setAttribute('data-done', T.added);
-    add.appendChild(svg('plus', 16));
+    add.setAttribute('data-on', T.on);
+    ['plus', 'check'].forEach(function (n) {
+      var i = svg(n, 16);
+      i.setAttribute('class', 'i i-s add-' + (n === 'plus' ? 'off' : 'on'));
+      add.appendChild(i);
+    });
     add.appendChild(el('span', '', T.add));
+    add.appendChild(el('span', 'sr-only', ': ' + p.n));
     acts.appendChild(add);
     var ask = el('a', 'btn btn-ghost btn-sm');
     ask.href = p.w;
@@ -131,6 +137,7 @@
     var ul = el('ul', 'finder-cards');
     r.ids.forEach(function (id) { if (P[id]) ul.appendChild(card(id)); });
     out.appendChild(ul);
+    if (window.HP) window.HP.sync(); // marks the ones already on the list (on the first run site.js does it)
     // screen readers hear only the names, not every card again
     if (status) status.textContent = T.result + ': ' + r.ids.filter(function (id) { return P[id]; }).map(function (id) { return P[id].n; }).join(', ') + '.';
   }

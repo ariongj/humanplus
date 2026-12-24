@@ -251,6 +251,15 @@
       var row = b.closest('.test, .cat-row');
       if (row) row.classList.toggle('is-added', on);
     });
+    // a check-up is "on the list" while all of its tests are
+    $$('[data-add-panel]').forEach(function (b) {
+      var on = b.getAttribute('data-add-panel').split(',').every(has);
+      var label = $('span', b);
+      if (!b.hasAttribute('data-off')) b.setAttribute('data-off', label.textContent);
+      label.textContent = b.getAttribute(on ? 'data-on' : 'data-off');
+      b.classList.toggle('is-done', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     $$('[data-list-count]').forEach(function (c) {
       var prev = c.textContent;
       c.textContent = String(list.length);
@@ -321,12 +330,12 @@
     if (b) { toggle(b.getAttribute('data-add'), b); return; }
     var p = e.target.closest('[data-add-panel]');
     if (p) {
-      p.getAttribute('data-add-panel').split(',').forEach(function (id) { if (!has(id)) { var it = item(id); if (it) list.push(it); } });
+      var ids = p.getAttribute('data-add-panel').split(',');
+      var off = ids.every(has);
+      if (off) list = list.filter(function (x) { return ids.indexOf(x.id) === -1; });
+      else ids.forEach(function (id) { if (!has(id)) { var it = item(id); if (it) list.push(it); } });
       save(); syncButtons(); renderList();
-      var label = $('span', p);
-      p.classList.add('is-done');
-      if (label) label.textContent = p.getAttribute('data-done');
-      toast(p.getAttribute('data-done') + ' · ' + countText(list.length));
+      toast((off ? '' : p.getAttribute('data-done') + ' · ') + countText(list.length));
     }
   });
   var copyBtn = $('[data-list-copy]');
@@ -514,8 +523,11 @@
     paint();
   }
 
-  // Shared with assets/catalogue.js (the full catalogue on /analizat/) and assets/chat.js (the site assistant).
-  window.HP = { sync: syncButtons, waUrl: waUrl, fold: fold, fmt: fmt, toast: toast, status: statusNow };
+  // Shared with the page scripts: catalogue.js (/analizat/), finder.js (/paketat/), prep.js (/pergatitja/) and chat.js.
+  window.HP = {
+    sync: syncButtons, waUrl: waUrl, fold: fold, fmt: fmt, toast: toast, status: statusNow, copy: copyText,
+    list: function () { return list.map(function (x) { return x.id; }); },
+  };
 
   /* ---------- site assistant: assets/chat.js loads on the first click (warmed up on hover / focus) ---------- */
   var chatBtn = $('[data-chat-open]');
@@ -539,6 +551,33 @@
     chatBtn.addEventListener('click', function () {
       if (window.HPChat && window.HPChat.isOpen()) { window.HPChat.close(); return; }
       loadChat().then(function () { window.HPChat.open(chatBtn); }, function () { location.href = waUrl(''); });
+    });
+  }
+
+  /* ---------- a link to one question or check-up (#faq-…, #paketa-…) opens it ---------- */
+  function openTarget() {
+    var box = /^#(faq|paketa)-[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    var det = box && (box.tagName === 'DETAILS' ? box : $('details', box));
+    if (det) det.open = true;
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+
+  /* ---------- questions (/pyetje/): the search hides what does not match ---------- */
+  var faqQ = $('[data-faq-q]');
+  if (faqQ) {
+    var faqItems = $$('.faq-group .faq-item').map(function (el) { return { el: el, hay: ' ' + fold(el.textContent) }; });
+    faqQ.addEventListener('input', function () {
+      var ws = fold(faqQ.value).split(' ').filter(Boolean);
+      var n = 0;
+      faqItems.forEach(function (x) {
+        var ok = ws.every(function (w) { return x.hay.indexOf(' ' + w) !== -1; });
+        x.el.hidden = !ok;
+        if (ok) n++;
+      });
+      $$('.faq-group').forEach(function (g) { g.hidden = !$('.faq-item:not([hidden])', g); });
+      $('[data-faq-none]').hidden = n > 0;
+      $('[data-faq-count]').textContent = ws.length ? fmt(faqQ.getAttribute('data-count'), { n: n }) : '';
     });
   }
 
@@ -583,13 +622,22 @@
       var end = toMin(h[1]) - D.lastSlot;
       var cutoff = o.i === 0 ? kosovoNow().min + 30 : -1;
       var any = false;
+      // two groups: before and after noon
+      var half = [0, 0].map(function (_, k) {
+        var g = document.createElement('div');
+        g.className = 'time-half';
+        g.innerHTML = '<p class="time-label"></p><div class="time-grid"></div>';
+        $('.time-label', g).textContent = k ? B.pm : B.am;
+        timesEl.appendChild(g);
+        return $('.time-grid', g);
+      });
       for (var m = start; m <= end; m += D.slot) {
         var lab = document.createElement('label');
         lab.className = 'time';
         lab.innerHTML = '<input type="radio" name="time" value="' + toHM(m) + '" /><span>' + toHM(m) + '</span>';
         if (m < cutoff) $('input', lab).disabled = true; else any = true;
         $('input', lab).addEventListener('change', mark);
-        timesEl.appendChild(lab);
+        half[m < 720 ? 0 : 1].appendChild(lab);
       }
       if (!any) {
         timesEl.innerHTML = '';
@@ -626,6 +674,16 @@
         box.classList.toggle('is-done', ok);
         if (ok) { box.classList.remove('is-invalid'); $('#' + p[0] + '-err').hidden = true; }
       });
+      // the summary beside the form (and above the send button on phones)
+      var svc = $('input[name="service"]:checked', bk);
+      var time = $('input[name="time"]:checked', bk);
+      var sum = { service: svc && svc.getAttribute('data-label'), day: chosen.day && dateLabel(chosen.day), time: time && time.value };
+      $$('[data-sum]').forEach(function (row) {
+        var v = sum[row.getAttribute('data-sum')];
+        row.classList.toggle('is-set', !!v);
+        $('dd', row).textContent = v || B.pick;
+      });
+      $('[data-lab-tip]', bk).hidden = !(svc && svc.hasAttribute('data-also'));
     }
     $$('input[name="service"]', bk).forEach(function (r) { r.addEventListener('change', mark); });
     mark();
@@ -659,8 +717,9 @@
       $('[data-form-error]', bk).hidden = bad.length === 0;
       return bad;
     }
-    $('#b-name').addEventListener('blur', function () { if (this.getAttribute('aria-invalid') === 'true') validate(); });
-    $('#b-phone').addEventListener('blur', function () { if (this.getAttribute('aria-invalid') === 'true') validate(); });
+    // While typing, not on blur: an error that disappears as the send button is pressed moves the button away.
+    $('#b-name').addEventListener('input', function () { if (this.getAttribute('aria-invalid') === 'true') validate(); });
+    $('#b-phone').addEventListener('input', function () { if (this.getAttribute('aria-invalid') === 'true') validate(); });
 
     var last = null;
     bk.addEventListener('submit', function (e) {

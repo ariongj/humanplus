@@ -19,7 +19,7 @@
     var none = $('[data-none]');
     var grid = $('[data-cat-grid]');
     var sortedEl = $('[data-sorted]');
-    var PAGE = 40;
+    var PAGE = window.matchMedia('(max-width: 559px)').matches ? 25 : 40;
     var entries = [];
     var shown = [];
     var limit = PAGE;
@@ -68,7 +68,10 @@
       var text = el('span', 'cat-text');
       text.appendChild(el('span', 'cat-name', x.n));
       // category (and "Panel") in small text under the name
-      text.appendChild(el('span', 'cat-chips', (C.cats[x.c[0]] || '') + (x.k ? ' · ' + T.panel : '')));
+      var chips = el('span', 'cat-chips', (C.cats[x.c[0]] || '') + (x.k ? ' · ' + T.panel : ''));
+      // on phones the sample stands here instead of above the button
+      if (x.co) chips.appendChild(el('span', 'cat-chip-sample', ' · ' + x.co));
+      text.appendChild(chips);
       tog.appendChild(text);
       main.appendChild(tog);
       li.appendChild(main);
@@ -87,8 +90,10 @@
       if (x.oc) add.setAttribute('data-notes', JSON.stringify(x.oc));
       add.setAttribute('aria-pressed', 'false');
       add.innerHTML = '<span class="add-off">' + ICON_PLUS + '</span><span class="add-on">' + ICON_CHECK + '</span>';
-      $('.add-off', add).appendChild(document.createTextNode(C.add));
-      $('.add-on', add).appendChild(document.createTextNode(C.added));
+      [['.add-off', C.add], ['.add-on', C.added]].forEach(function (p) {
+        $(p[0], add).appendChild(el('span', 'add-long', p[1]));
+        $(p[0], add).appendChild(el('span', 'add-short', C.short));
+      });
       order.appendChild(add);
       li.appendChild(order);
 
@@ -237,6 +242,16 @@
         var top = countEl.getBoundingClientRect().top + window.scrollY - 200;
         window.scrollTo({ top: top, behavior: 'smooth' });
       }
+    });
+    $$('[data-quick]').forEach(function (b) {
+      b.addEventListener('click', function () { input.value = b.getAttribute('data-quick'); cat = ''; limit = PAGE; render(); countEl.focus({ preventScroll: true }); });
+    });
+    countEl.tabIndex = -1; // takes the focus after a quick search: the search box would open the keyboard on phones
+    var allCats = $('[data-cats-all]');
+    if (allCats) allCats.addEventListener('click', function () {
+      grid.classList.add('is-all');
+      var next = $$('.cat-card', grid)[6];
+      if (next) next.focus({ preventScroll: true });
     });
     moreBtn.addEventListener('click', function () {
       var first = listEl.children.length;
