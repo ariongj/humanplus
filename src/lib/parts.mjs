@@ -77,11 +77,11 @@ export function serviceCard(ctx, s, { pic = '' } = {}) {
 }
 
 /** The "Add to my list" toggle (hidden without JS). */
-export function addButton(ctx, id, { compact = false } = {}) {
+export function addButton(ctx, id) {
   const t = UI[ctx.lang];
   const name = testName(id, ctx.lang);
-  return h`<button class="add-btn js-only${compact ? ' add-btn-sm' : ''}" type="button" data-add="${id}" aria-pressed="false" aria-label="${esc(`${t.list_add}: ${name}`)}">
-    <span class="add-off">${icon('plus', { size: 16 })}${esc(t.list_add)}</span><span class="add-on">${icon('check', { size: 16 })}${esc(t.list_added)}</span>
+  return h`<button class="add-btn add-solid js-only" type="button" data-add="${id}" aria-pressed="false" aria-label="${esc(`${t.list_add}: ${name}`)}">
+    <span class="add-off">${icon('plus', { size: 16 })}<span class="add-long">${esc(t.list_add)}</span><span class="add-short">${esc(t.list_short)}</span></span><span class="add-on">${icon('check', { size: 16 })}<span class="add-long">${esc(t.list_added)}</span><span class="add-short">${esc(t.list_short)}</span></span>
   </button>`;
 }
 
@@ -119,26 +119,31 @@ export function panelMessage(ctx, p) {
 export function panelCard(ctx, p, { full = false } = {}) {
   const lang = ctx.lang;
   const T = {
-    sq: { tests: 'analiza', add: 'Shto paketën në listë', ask: 'Pyet për çmimin', incl: 'Përfshin', added: 'Paketa është në listë' },
-    en: { tests: 'tests', add: 'Add the check-up to my list', ask: 'Ask for the price', incl: 'Includes', added: 'The check-up is on your list' },
-    de: { tests: 'Analysen', add: 'Check-up zur Liste hinzufügen', ask: 'Nach dem Preis fragen', incl: 'Enthält', added: 'Check-up ist auf Ihrer Liste' },
+    sq: { tests: 'analiza', add: 'Shto në listë', ask: 'Pyet për çmimin', added: 'Paketa është në listë', on: 'Në listë' },
+    en: { tests: 'tests', add: 'Add to list', ask: 'Ask the price', added: 'The check-up is on your list', on: 'On your list' },
+    de: { tests: 'Analysen', add: 'Zur Liste', ask: 'Preis anfragen', added: 'Check-up ist auf Ihrer Liste', on: 'Auf der Liste' },
   }[lang];
   const name = L(p.name, lang);
   const msg = panelMessage(ctx, p);
-  return h`<article class="panel reveal" id="paketa-${p.id}">
+  // The full card names its first tests and opens to all of them, so a page of twenty check-ups stays easy to scan.
+  const first = p.tests.slice(0, 3).map((id) => shortName(id, lang)).join(', ');
+  const rest = p.tests.length - 3;
+  return h`<article class="panel${full ? ' panel-full' : ''} reveal" id="paketa-${p.id}">
     <div class="panel-head">
       <span class="tile tile-brand">${icon(p.icon, { size: 24 })}</span>
-      <span class="panel-count">${p.tests.length} ${esc(T.tests)}</span>
+      ${full
+        ? h`<div class="panel-title"><h3>${esc(name)}</h3><p class="panel-for">${esc(L(p.for, lang))}</p></div>`
+        : h`<span class="panel-count">${p.tests.length} ${esc(T.tests)}</span>`}
     </div>
-    <h3>${esc(name)}</h3>
-    <p class="panel-for">${esc(L(p.for, lang))}</p>
+    ${!full && h`<h3>${esc(name)}</h3>
+    <p class="panel-for">${esc(L(p.for, lang))}</p>`}
     <p class="panel-text">${esc(L(p.text, lang))}</p>
     ${full
-      ? h`<p class="panel-incl">${esc(T.incl)}</p><ul class="panel-tests">${p.tests.map((id) => h`<li>${icon('check', { size: 16 })}${commonTestPath(id) ? h`<a href="${esc(ctx.url(commonTestPath(id)))}">${esc(testName(id, lang))}</a>` : esc(testName(id, lang))}</li>`)}</ul>`
+      ? h`<details class="panel-open"><summary><span class="panel-sum"><strong>${p.tests.length} ${esc(T.tests)}</strong><span class="panel-first">${esc(first)}${rest > 0 && ` +${rest}`}</span></span>${icon('chevron-down', { size: 20 })}</summary><ul class="panel-tests">${p.tests.map((id) => h`<li>${icon('check', { size: 16 })}${commonTestPath(id) ? h`<a href="${esc(ctx.url(commonTestPath(id)))}">${esc(testName(id, lang))}</a>` : esc(testName(id, lang))}</li>`)}</ul></details>`
       : h`<p class="panel-list">${esc(p.tests.map((id) => testName(id, lang)).join(' · '))}</p>`}
     <div class="panel-actions">
-      <button class="btn btn-soft btn-sm js-only" type="button" data-add-panel="${p.tests.join(',')}" data-done="${esc(T.added)}">${icon('plus', { size: 16 })}<span>${esc(T.add)}</span></button>
-      <a class="btn btn-ghost btn-sm" href="${esc(ctx.wa(msg))}" target="_blank" rel="noopener">${brand('whatsapp', { size: 16 })}${esc(T.ask)}</a>
+      <button class="btn btn-soft btn-sm js-only" type="button" data-add-panel="${p.tests.join(',')}" data-done="${esc(T.added)}" data-on="${esc(T.on)}">${icon('plus', { size: 16, cls: 'add-off' })}${icon('check', { size: 16, cls: 'add-on' })}<span>${esc(T.add)}</span><span class="sr-only">: ${esc(name)}</span></button>
+      <a class="btn btn-ghost btn-sm" href="${esc(ctx.wa(msg))}" target="_blank" rel="noopener">${brand('whatsapp', { size: 16 })}${esc(T.ask)}<span class="sr-only">: ${esc(name)}</span></a>
     </div>
   </article>`;
 }

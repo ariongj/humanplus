@@ -63,6 +63,12 @@ export const BOOK = dict('booking', {
     side_title: 'Preferoni të telefononi?',
     side_text: 'Recepsioni ju përgjigjet gjatë orarit të punës.',
     noscript: 'Rezervimi online kërkon JavaScript. Na telefononi ose na shkruani në WhatsApp:',
+    sum: 'Kërkesa juaj',
+    pick: 'Zgjidhni',
+    am: 'Paradite',
+    pm: 'Pasdite',
+    tip: 'Disa analiza kërkojnë përgatitje një ditë më parë.',
+    tip_link: 'Shihni planin tuaj',
     today: 'Sot',
     tomorrow: 'Nesër',
     step: 'Hapi',
@@ -123,6 +129,12 @@ export const BOOK = dict('booking', {
     side_title: 'Prefer to call?',
     side_text: 'Reception answers during opening hours.',
     noscript: 'Online booking needs JavaScript. Call us or message us on WhatsApp:',
+    sum: 'Your request',
+    pick: 'Choose',
+    am: 'Morning',
+    pm: 'Afternoon',
+    tip: 'Some tests need preparation the day before.',
+    tip_link: 'See your plan',
     today: 'Today',
     tomorrow: 'Tomorrow',
     step: 'Step',
@@ -183,6 +195,12 @@ export const BOOK = dict('booking', {
     side_title: 'Lieber anrufen?',
     side_text: 'Die Rezeption antwortet während der Öffnungszeiten.',
     noscript: 'Für die Online-Buchung wird JavaScript benötigt. Rufen Sie uns an oder schreiben Sie uns auf WhatsApp:',
+    sum: 'Ihre Anfrage',
+    pick: 'Auswählen',
+    am: 'Vormittag',
+    pm: 'Nachmittag',
+    tip: 'Einige Analysen erfordern eine Vorbereitung am Vortag.',
+    tip_link: 'Ihren Plan ansehen',
     today: 'Heute',
     tomorrow: 'Morgen',
     step: 'Schritt',
@@ -206,13 +224,18 @@ export function bookingPage(ctx) {
     ${content}
     <p class="field-error" id="${id}-err" hidden></p>
   </fieldset>`;
+  // What is chosen so far, kept up to date by site.js: beside the form on a computer, above the send button on phones.
+  const sum = () => h`<dl class="book-sum js-only">${[['service', 'stethoscope', t.s1], ['day', 'calendar-days', t.s2], ['time', 'clock', t.s3]].map(
+    ([k, ic, label]) => h`<div data-sum="${k}">${icon(ic, { size: 20 })}<dt>${esc(label)}</dt><dd>${esc(t.pick)}</dd></div>`,
+  )}</dl>`;
   const form = h`<form class="booking js-only" novalidate data-booking>
     <p class="form-error" role="alert" data-form-error hidden>${icon('circle-alert', { size: 18 })}<span>${esc(t.err_summary)}</span></p>
     ${step(1, t.s1, t.s1_hint, h`<div class="choice-grid">${options.map(
       (s) => h`<label class="choice"><input type="radio" name="service" value="${s.slug}" data-label="${esc(L(s.name, lang))}"${s === LAB_OPTION ? ` data-also="${labSlugs}"` : ''} /><span class="choice-card"><span class="tile tile-${s.tone} tile-sm">${icon(s.icon, { size: 18 })}</span><span>${esc(L(s.nameShort ?? s.name, lang))}</span>${icon('check', { size: 18, cls: 'choice-check' })}</span></label>`,
-    )}</div>`, 'b-service')}
+    )}</div>
+    <p class="book-tip" data-lab-tip hidden>${icon('sunrise', { size: 18 })}<span>${esc(t.tip)} <a href="${esc(ctx.url('pergatitja'))}#plani" target="_blank" rel="noopener">${esc(t.tip_link)}</a></span></p>`, 'b-service')}
     ${step(2, t.s2, t.s2_hint, h`<div class="day-grid" data-days></div>`, 'b-day')}
-    ${step(3, t.s3, t.s3_hint, h`<div class="time-grid" data-times></div>`, 'b-time')}
+    ${step(3, t.s3, t.s3_hint, h`<div data-times></div>`, 'b-time')}
     ${step(4, t.s4, '', h`<div class="fields">
       <div class="field field-full">
         <span class="field-label" id="b-who-label">${esc(t.who)}</span>
@@ -243,6 +266,7 @@ export function bookingPage(ctx) {
       </div>
     </div>`, 'b-details')}
     <div class="booking-send">
+      ${sum()}
       <button class="btn btn-wa btn-lg btn-block" type="submit" data-via="wa">${brand('whatsapp', { size: 22 })}${esc(t.send)}</button>
       <p class="send-alt"><span>${esc(t.send_alt)}</span>
         <button class="btn btn-outline btn-sm" type="submit" data-via="viber">${brand('viber', { size: 16 })}Viber</button>
@@ -263,15 +287,17 @@ export function bookingPage(ctx) {
     <button class="link-btn" type="button" data-done-new>${icon('chevron-left', { size: 16 })}<span>${esc(t.done_new)}</span></button>
   </div>
   <noscript><div class="aside-card"><p>${esc(t.noscript)}</p><p><a class="btn btn-primary" href="tel:${SITE.phones[0].tel}">${esc(SITE.phones[0].display)}</a> <a class="btn btn-wa" href="${esc(ctx.wa())}">WhatsApp</a></p></div></noscript>`;
-  const side = h`<aside class="booking-aside">
+  const side = h`<div class="booking-aside">
     <div class="aside-card sticky">
+      <h2 class="js-only">${icon('clipboard-list', { size: 20 })}${esc(t.sum)}</h2>
+      ${sum()}
       <h2>${icon('phone', { size: 20 })}${esc(t.side_title)}</h2>
       <p>${esc(t.side_text)}</p>
       ${status(lang)}
       <ul class="phone-list">${SITE.phones.map((p) => h`<li><a href="tel:${p.tel}"><strong>${esc(p.display)}</strong><small>${esc(L(p.label, lang))}</small></a></li>`)}</ul>
       ${hoursTable(lang)}
     </div>
-  </aside>`;
+  </div>`;
   // Strings the booking script needs (in addition to the shared ones).
   const strings = h`<script type="application/json" id="hp-booking">${JSON.stringify(t).replace(/</g, '\\u003c')}</script>`;
   return {

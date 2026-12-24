@@ -259,7 +259,7 @@ function drawer(ctx) {
     <div class="drawer-body" data-list-body hidden>
       <p class="drawer-count" data-list-summary aria-live="polite"></p>
       <ul class="drawer-list" data-list-items></ul>
-      <a class="drawer-prep" href="${esc(ctx.url('pergatitja'))}">${icon('info', { size: 18 })}${esc(t.list_prep)}</a>
+      <a class="drawer-prep" href="${esc(ctx.url('pergatitja'))}#plani">${icon('info', { size: 18 })}${esc(t.list_prep)}</a>
     </div>
     <div class="drawer-foot" data-list-foot hidden>
       <p>${esc(t.list_send_intro)}</p>

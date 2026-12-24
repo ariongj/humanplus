@@ -23,6 +23,10 @@ const T = dict('team', {
     g_lab: 'Laboratori',
     g_nurse: 'Infermieria',
     g_reception: 'Recepsioni',
+    d_doctor: 'Pediatri, gjinekologji dhe endokrinologji.',
+    d_lab: 'Hematologji, biokimi, hormone, imunologji dhe mikrobiologji.',
+    d_nurse: 'Pranë jush dhe fëmijës suaj gjatë vizitës.',
+    d_reception: 'Ju kthen përgjigje dhe e konfirmon orën.',
     empty_h: 'Profilet e stafit po përgatiten',
     empty_t: 'Këtu do të gjeni emrat, specialitetet dhe biografitë e mjekëve dhe të stafit. Deri atëherë, recepsioni ju tregon cili mjek pret dhe kur.',
     roles_h: 'Kush punon në Human+',
@@ -52,6 +56,10 @@ const T = dict('team', {
     g_lab: 'Laboratory',
     g_nurse: 'Nursing',
     g_reception: 'Reception',
+    d_doctor: 'Paediatrics, gynaecology and endocrinology.',
+    d_lab: 'Haematology, biochemistry, hormones, immunology and microbiology.',
+    d_nurse: 'Beside you and your child during the visit.',
+    d_reception: 'Replies to you and confirms the time.',
     empty_h: 'Staff profiles are being prepared',
     empty_t: 'Here you will find the names, specialties and biographies of our doctors and staff. Until then, reception can tell you which doctor is seeing patients and when.',
     roles_h: 'Who works at Human+',
@@ -81,6 +89,10 @@ const T = dict('team', {
     g_lab: 'Labor',
     g_nurse: 'Pflege',
     g_reception: 'Rezeption',
+    d_doctor: 'Kinderheilkunde, Gynäkologie und Endokrinologie.',
+    d_lab: 'Hämatologie, Biochemie, Hormone, Immunologie und Mikrobiologie.',
+    d_nurse: 'Für Sie und Ihr Kind da — während des Besuchs.',
+    d_reception: 'Antwortet Ihnen und bestätigt die Uhrzeit.',
     empty_h: 'Die Profile unseres Teams werden vorbereitet',
     empty_t: 'Hier finden Sie die Namen, Fachrichtungen und Lebensläufe unserer Ärzte und Mitarbeitenden. Bis dahin sagt Ihnen die Rezeption, wer wann Sprechstunde hat.',
     roles_h: 'Wer bei Human+ arbeitet',
@@ -173,12 +185,12 @@ export function serviceStaff(ctx, slug) {
   if (!people.length) return '';
   const t = T[ctx.lang];
   return h`<section class="section section-tight" aria-labelledby="h-staff">
-    <div class="wrap">
-      <div class="split-head">
+    <div class="wrap staff-side">
+      <div>
         ${sectionHead({ eyebrow: UI[ctx.lang].nav_team, title: t.on_service, text: SAMPLES ? `${t.sample_h}. ${t.sample_t}` : '', id: 'h-staff' })}
         <a class="btn btn-outline" href="${esc(ctx.url('stafi'))}">${esc(t.all)}${icon('arrow-right', { size: 18 })}</a>
       </div>
-      <ul class="staff-grid">${people.map((m) => staffCard(ctx, m))}</ul>
+      <ul class="staff-grid staff-rows">${people.map((m) => staffCard(ctx, m))}</ul>
     </div>
   </section>`;
 }
@@ -189,10 +201,10 @@ export function teamPage(ctx) {
   const hero = pageHero(ctx, { trail: [[t.eyebrow, 'stafi']], eyebrow: t.eyebrow, title: t.h1, lead: t.lead });
   const groups = TEAM_GROUPS.map((g) => [g, order(PEOPLE.filter((m) => m.group === g))]).filter(([, list]) => list.length);
   const body = groups.length
-    ? h`<section class="section section-tight"><div class="wrap svc-groups">${SAMPLES ? sampleNote(t) : ''}${groups.map(
-        ([g, list]) => h`<div class="svc-group" id="${g}">
-          <div class="svc-group-head"><h2 class="group-title">${esc(t[`g_${g}`])}</h2></div>
-          <ul class="staff-grid">${list.map((m) => staffCard(ctx, m))}</ul>
+    ? h`<section class="section section-tight"><div class="wrap svc-groups staff-groups">${SAMPLES ? sampleNote(t) : ''}${groups.map(
+        ([g, list]) => h`<div class="staff-group${list.length === 1 ? ' is-one' : ''}" id="${g}">
+          <div class="staff-group-head"><h2 class="group-title">${esc(t[`g_${g}`])}</h2><p>${esc(t[`d_${g}`])}</p></div>
+          <ul class="staff-grid${list.length === 1 ? ' staff-rows' : ''}">${list.map((m) => staffCard(ctx, m))}</ul>
         </div>`,
       )}</div></section>`
     : h`<section class="section section-tight"><div class="wrap">
@@ -256,13 +268,13 @@ export function memberPage(ctx, m) {
         })}</ul>` : ''}
         <p class="member-back"><a href="${esc(ctx.url('stafi'))}">${icon('arrow-left', { size: 18 })}${esc(t.all)}</a></p>
       </div>
-      <aside class="svc-aside"><div class="aside-card sticky">
+      <div class="svc-aside"><div class="aside-card sticky">
         <h2>${esc(t.book_h)}</h2>
         <p>${esc(t.book_t)}</p>
         <a class="btn btn-primary btn-block" href="${esc(book)}">${icon('calendar-check', { size: 18 })}${esc(u.book)}</a>
         <a class="btn btn-wa btn-block" href="${esc(SAMPLES ? ctx.wa() : ctx.wa(fill(t.wa_msg, { name: m.name })))}" target="_blank" rel="noopener">${brand('whatsapp', { size: 18 })}WhatsApp</a>
         <a class="btn btn-outline btn-block" href="tel:${SITE.phones[0].tel}">${icon('phone', { size: 18 })}${esc(SITE.phones[0].display)}</a>
-      </div></aside>
+      </div></div>
     </div>
   </section>`;
   const personLd = {

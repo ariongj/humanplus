@@ -8,6 +8,7 @@ import { UI } from '../data/ui.mjs';
 import { LAB_NOTES } from '../data/lab-notes.mjs';
 import { esc, h, icon, brand, dict } from '../lib/html.mjs';
 import { pageHero, ctaBand } from '../lib/parts.mjs';
+import { planUrl } from '../lib/prep-plan.mjs';
 import { CATALOGUE, catalogueFor } from './catalogue.mjs';
 
 // Facts the clinic has confirmed per test: { "k17376": { "time": { "sq": "1 ditë pune", "en": "1 working day" } } }.
@@ -215,14 +216,14 @@ export function testPage(ctx, id) {
       <div class="test-main">
         ${(rest || !x.d) && h`<h2 class="group-title" id="h-about">${esc(x.k ? t.about_panel : t.about)}</h2>
         <p class="prose test-desc${x.d ? '' : ' muted'}">${esc(x.d ? rest : t.no_desc)}</p>`}
-        ${notes.length ? h`<aside class="good-to-know" aria-labelledby="h-good">
+        ${notes.length ? h`<section class="good-to-know" aria-labelledby="h-good">
           <h3 id="h-good">${icon('info', { size: 18 })}${esc(t.good)}</h3>
           <ul>${notes.map((k) => h`<li><p>${esc(LAB_NOTES[k][lang])}</p><p class="good-src">${esc(t.source)}: ${LAB_NOTES[k].src.map(([name, href], i) => h`${i ? ', ' : ''}<a href="${esc(href)}" target="_blank" rel="noopener">${esc(name)}</a>`)}</p></li>`)}</ul>
-        </aside>` : ''}
+        </section>` : ''}
 
         <h2 class="group-title" id="h-sample">${esc(t.sample_title)}</h2>
         <ol class="test-path">
-          <li><span class="tile tile-sun">${icon(/esëll|agjërim|pa ngrënë|pa ushqim|fasting|without food|nüchtern|ohne nahrung/i.test(x.p ?? '') ? 'utensils-crossed' : 'clipboard-list', { size: 22 })}</span><div><h3>${esc(t.path_1)}</h3><p>${esc(x.p || t.unknown)}</p><p><a class="link" href="${esc(ctx.url('pergatitja'))}">${esc(t.prep_guide)}${icon('arrow-right', { size: 16 })}</a></p></div></li>
+          <li><span class="tile tile-sun">${icon(/esëll|agjërim|pa ngrënë|pa ushqim|fasting|without food|nüchtern|ohne nahrung/i.test(x.p ?? '') ? 'utensils-crossed' : 'clipboard-list', { size: 22 })}</span><div><h3>${esc(t.path_1)}</h3><p>${esc(x.p || t.unknown)}</p><p><a class="link" href="${esc(planUrl(ctx, x.id))}">${esc(t.prep_guide)}${icon('arrow-right', { size: 16 })}</a></p></div></li>
           <li><span class="tile tile-rose">${icon(sampleIcon(x), { size: 22 })}</span><div><h3>${esc(t.path_2)}</h3><p><strong>${esc(t.sample)}:</strong> ${esc(x.sp || x.co || t.unknown)}</p>${x.sp && x.co && x.co !== x.sp && h`<p><strong>${esc(t.collection)}:</strong> ${esc(x.co)}</p>`}</div></li>
           <li><span class="tile tile-brand">${icon('stethoscope', { size: 22 })}</span><div><h3>${esc(t.path_3)}</h3><p><strong>${esc(t.time)}:</strong> ${confirmed ? h`${esc(confirmed)} <small class="muted">(${esc(t.time_confirmed)})</small>` : esc(t.time_ask)}</p><p><a class="link" href="${esc(ctx.url('rezultatet'))}">${esc(t.read)}${icon('arrow-right', { size: 16 })}</a></p></div></li>
         </ol>

@@ -41,7 +41,7 @@ export function chatData(lang, { url, sprite, catalogue }) {
     services: SERVICES.map((s) => ({ slug: s.slug, name: L(s.name, lang), short: L(s.short, lang), url: url(`sherbim/${s.slug}`), w: SERVICE_WORDS[s.slug] ?? [] })),
     panels: PANELS.map((p) => [L(p.name, lang), `${url('paketat')}#paketa-${p.id}`]),
     prep: Object.keys(PREP).map((k) => ({ k, title: L(PREP[k].short, lang), text: L(PREP[k].text, lang), url: `${url('pergatitja')}#prep-${k}` })),
-    faq: FAQ.map((f) => ({ id: f.id, q: L(f.q, lang), a: L(f.a, lang), url: `${url('pyetje')}#faq-${f.id}` })),
+    faq: FAQ.filter((f) => f.chat !== false).map((f) => ({ id: f.id, q: L(f.q, lang), a: L(f.a, lang), url: `${url('pyetje')}#faq-${f.id}` })),
     intents: INTENTS,
     stop: STOP,
     catalogue,

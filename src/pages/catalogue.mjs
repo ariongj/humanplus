@@ -7,7 +7,7 @@ import { SITE } from '../data/site.mjs';
 import { UI } from '../data/ui.mjs';
 import { esc, h, icon, brand, dict, fold } from '../lib/html.mjs';
 import { LAB_NOTES } from '../data/lab-notes.mjs';
-import { pageHero, testSearch } from '../lib/parts.mjs';
+import { pageHero, testSearch, shortName } from '../lib/parts.mjs';
 
 export const CATALOGUE = JSON.parse(fs.readFileSync(new URL('../data/catalogue.json', import.meta.url), 'utf8'));
 const TR_FILE = new URL('../data/catalogue-translations.json', import.meta.url);
@@ -67,6 +67,8 @@ const T = dict('catalogue', {
     cats: 'Kategoritë',
     cats_hint: 'Zgjidhni një kategori ose kërkoni më lart.',
     all: 'Të gjitha',
+    all_cats: 'Shfaq të gjitha kategoritë ({n})',
+    often: 'Kërkohen shpesh',
     filter: 'Filtro sipas kategorisë',
     filter_prev: 'Kategoritë e mëparshme',
     filter_next: 'Më shumë kategori',
@@ -112,6 +114,8 @@ const T = dict('catalogue', {
     cats: 'Categories',
     cats_hint: 'Choose a category or search above.',
     all: 'All',
+    all_cats: 'Show all categories ({n})',
+    often: 'Often searched',
     filter: 'Filter by category',
     filter_prev: 'Previous categories',
     filter_next: 'More categories',
@@ -157,6 +161,8 @@ const T = dict('catalogue', {
     cats: 'Kategorien',
     cats_hint: 'Wählen Sie eine Kategorie oder suchen Sie oben.',
     all: 'Alle',
+    all_cats: 'Alle Kategorien anzeigen ({n})',
+    often: 'Oft gesucht',
     filter: 'Nach Kategorie filtern',
     filter_prev: 'Vorherige Kategorien',
     filter_next: 'Weitere Kategorien',
@@ -196,6 +202,9 @@ const T = dict('catalogue', {
 // "1 000" in Albanian, "1,000" in English.
 const fill = (s, lang) => s.replace('{n}', lang === 'en' ? CATALOGUE_ROUND.toLocaleString('en-GB') : String(CATALOGUE_ROUND).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'));
 
+// Searches offered under the search box (common tests; the search word is their short name).
+const OFTEN = ['cbc', 'tsh', 'vitd', 'glucose', 'hba1c', 'ferritin', 'urinalysis'];
+
 export function testsPage(ctx) {
   const { lang } = ctx;
   const t = T[lang];
@@ -219,10 +228,12 @@ export function testsPage(ctx) {
   <button type="button" class="filters-arrow filters-next js-only" data-filters-step="1" aria-label="${esc(t.filter_next)}" tabindex="-1">${icon('chevron-right', { size: 20 })}</button>
 </div>`;
   const grid = h`<section class="cat-cats" data-cat-grid aria-labelledby="h-cats">
+    <div class="cat-often js-only"><h2>${esc(t.often)}</h2><div class="cat-often-row">${OFTEN.map((id) => h`<button type="button" class="chip chip-link" data-quick="${esc(shortName(id, lang))}">${esc(shortName(id, lang))}</button>`)}</div></div>
     <div class="cat-cats-head"><h2 id="h-cats">${esc(t.cats)}</h2><p class="muted small">${esc(t.cats_hint)}</p></div>
     <ul class="cat-grid">${cats.map(
       (c) => h`<li><button type="button" class="cat-card js-only" data-filter="${c.id}"><span class="tile tile-brand tile-sm">${icon(c.icon, { size: 16 })}</span><span class="cat-card-name">${esc(catName(c))}</span><span class="cat-card-count">${c.count}</span></button></li>`,
     )}</ul>
+    <button type="button" class="btn btn-soft btn-block cat-all js-only" data-cats-all>${esc(t.all_cats.replace('{n}', cats.length))}${icon('chevron-down', { size: 18 })}</button>
   </section>`;
   const body = h`<section class="section section-tight">
     <div class="wrap catalog">
@@ -252,7 +263,7 @@ export function testsPage(ctx) {
           <noscript><div class="aside-card"><p>${esc(t.noscript)}</p><p><a class="btn btn-primary" href="tel:${SITE.phones[0].tel}">${esc(SITE.phones[0].display)}</a> <a class="btn btn-wa" href="${esc(ctx.wa())}">WhatsApp</a></p></div></noscript>
         </div>
       </div>
-      <aside class="catalog-aside">
+      <div class="catalog-aside">
         <div class="aside-card sticky">
           <h2>${icon('list-checks', { size: 20 })}${esc(t.hint_title)}</h2>
           <ol class="mini-steps"><li>${esc(t.hint_1)}</li><li>${esc(t.hint_2)}</li><li>${esc(t.hint_3)}</li></ol>
@@ -261,7 +272,7 @@ export function testsPage(ctx) {
           <a class="link" href="${esc(ctx.url('paketat'))}">${esc(u.nav_panels)}${icon('arrow-right', { size: 16 })}</a>
           <a class="link" href="${esc(ctx.url('pergatitja'))}">${esc(u.prep_link)}${icon('arrow-right', { size: 16 })}</a>
         </div>
-      </aside>
+      </div>
     </div>
   </section>`;
   // Strings and paths the catalogue script needs.
@@ -274,6 +285,7 @@ export function testsPage(ctx) {
     t: Object.fromEntries(['count_one', 'count_many', 'count_in', 'more', 'details', 'desc', 'sample', 'collection', 'prep', 'includes', 'panel', 'no_details', 'failed', 'open_page', 'good'].map((k) => [k, t[k]])),
     add: u.list_add,
     added: u.list_added,
+    short: u.list_short,
   };
   const bar = h`<div class="list-bar js-only" data-list-bar hidden>
     <span class="list-bar-text">${icon('test-tubes', { size: 20 })}<strong data-list-bar-text></strong></span>

@@ -40,6 +40,9 @@ the repo.
 - Explainers (picture + steps): `explainer()` / `sampleJourney()` in `src/lib/explain.mjs`, `src/assets/explain.js`, states in
   `site.css` by `[data-step]`; used on the home page and on `/rezultatet/` (`src/pages/results.mjs`: an invented report,
   labelled as an example; never interpret a visitor's own value). README → The explainers.
+- Preparation plan ("Plani juaj", `/pergatitja/#plani`): `src/lib/prep-plan.mjs` + `src/assets/prep.js`. Steps come only from `PREP`
+  and the page's general rules (keep both in step); only the hours are worked out. New page scripts also go into the version
+  hash in `scripts/build.mjs`. README → Your preparation plan.
 - Site assistant (chat): texts and keywords `src/data/chat.mjs`, data `src/lib/chat.mjs` → `assets/chat-<lang>.json`,
   behaviour `src/assets/chat.js`. It answers only from the site's own data, never interprets results, sends emergencies
   to 112 / 194, and hands the rest to WhatsApp. Mini map: `miniMap()` in `src/lib/parts.mjs` – Google Maps loads only

@@ -44,8 +44,9 @@ const T = dict('finder', {
     result_more: 'Për sugjerime më të sakta, zgjidhni çfarë ju intereson.',
     see: 'Shiko paketën',
     tests: 'analiza',
-    add: 'Shto paketën në listë',
+    add: 'Shto në listë',
     added: 'Paketa është në listë',
+    on: 'Në listë',
     ask: 'Pyet për çmimin',
     note: 'Sugjerim, jo diagnozë: analizat që ju duhen i vendos mjeku juaj. Nëse keni dyshime, na pyesni.',
     teaser: 'Nuk e dini cilën? Gjeni paketën tuaj në tre hapa',
@@ -88,9 +89,10 @@ const T = dict('finder', {
     result_more: 'For more accurate suggestions, choose what you are interested in.',
     see: 'See the check-up',
     tests: 'tests',
-    add: 'Add the check-up to my list',
+    add: 'Add to list',
     added: 'The check-up is on your list',
-    ask: 'Ask for the price',
+    on: 'On your list',
+    ask: 'Ask the price',
     note: 'A suggestion, not a diagnosis: your doctor decides which tests you need. If in doubt, ask us.',
     teaser: 'Not sure which? Find your check-up in three steps',
   },
@@ -132,9 +134,10 @@ const T = dict('finder', {
     result_more: 'Für einen genaueren Vorschlag wählen Sie, was Sie interessiert.',
     see: 'Check-up ansehen',
     tests: 'Analysen',
-    add: 'Check-up zur Liste hinzufügen',
+    add: 'Zur Liste',
     added: 'Check-up ist auf Ihrer Liste',
-    ask: 'Nach dem Preis fragen',
+    on: 'Auf der Liste',
+    ask: 'Preis anfragen',
     note: 'Ein Vorschlag, keine Diagnose: Welche Analysen Sie brauchen, entscheidet Ihre Ärztin oder Ihr Arzt. Fragen Sie uns, wenn Sie unsicher sind.',
     teaser: 'Unsicher? Finden Sie Ihren Check-up in drei Schritten',
   },
@@ -155,7 +158,7 @@ export function checkupFinder(ctx) {
   const { lang } = ctx;
   const t = T[lang];
   const data = {
-    t: { result: t.result, result_more: t.result_more, see: t.see, tests: t.tests, add: t.add, added: t.added, ask: t.ask },
+    t: { result: t.result, result_more: t.result_more, see: t.see, tests: t.tests, add: t.add, added: t.added, on: t.on, ask: t.ask },
     panels: Object.fromEntries(
       PANELS.map((p) => [p.id, { n: L(p.name, lang), f: L(p.for, lang), i: p.icon, t: p.tests.join(','), l: p.tests.map((id) => testName(id, lang)).join(' · '), w: ctx.wa(panelMessage(ctx, p)) }]),
     ),
@@ -164,6 +167,7 @@ export function checkupFinder(ctx) {
     <div class="wrap">
       <div class="finder">
         ${sectionHead({ eyebrow: t.eyebrow, title: t.title, text: t.text, id: 'h-finder' })}
+        <div class="finder-in">
         <form class="finder-form" data-finder novalidate>
           <fieldset class="finder-q">
             <legend><span class="finder-num" aria-hidden="true">1</span>${esc(t.q1)}</legend>
@@ -182,6 +186,7 @@ export function checkupFinder(ctx) {
           </fieldset>
         </form>
         <div class="finder-result" data-finder-result></div>
+        </div>
         <p class="sr-only" aria-live="polite" data-finder-status></p>
         <p class="finder-note">${icon('info', { size: 16 })}<span>${esc(t.note)}</span></p>
       </div>

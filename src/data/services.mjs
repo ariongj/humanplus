@@ -276,6 +276,7 @@ export const SERVICES = [
       ],
     },
     tests: ['cbc', 'crp', 'ferritin', 'vitd', 'b12', 'ige', 'allergy-panel', 'food-intolerance', 'urinalysis', 'stool-parasites'],
+    panels: ['femije', 'alergji'], // instead of the closest ones, which are made for adults
   },
   {
     slug: 'gjinekologji',

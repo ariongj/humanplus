@@ -1,10 +1,11 @@
 // /paketat/ (check-ups) and /pergatitja/ (preparation guide). The catalogue /analizat/ is in catalogue.mjs.
 import { SITE } from '../data/site.mjs';
-import { TESTS, CATEGORIES, PANELS, PANEL_GROUPS, PREP } from '../data/tests.mjs';
+import { TESTS, PANELS, PANEL_GROUPS, PREP } from '../data/tests.mjs';
 import { UI } from '../data/ui.mjs';
-import { esc, h, icon, brand, dict, L } from '../lib/html.mjs';
-import { pageHero, sectionHead, testRow, testSearch, panelCard, ctaBand } from '../lib/parts.mjs';
+import { esc, h, icon, dict, L } from '../lib/html.mjs';
+import { pageHero, sectionHead, panelCard, ctaBand } from '../lib/parts.mjs';
 import { checkupFinder } from '../lib/finder.mjs';
+import { prepPlan } from '../lib/prep-plan.mjs';
 
 const T = dict('lab', {
   sq: {
@@ -28,6 +29,7 @@ const T = dict('lab', {
     g4: 'Mos ndërprisni asnjë bar pa folur me mjekun; na tregoni çfarë barnash merrni.',
     g5: 'Sillni dokumentin e identifikimit, udhëzimin e mjekut dhe analizat e mëparshme.',
     by_type: 'Sipas llojit të analizës',
+    types_eyebrow: 'Udhëzuesi',
     used_by: 'P.sh.:',
     kids: 'Analizat te fëmijët',
     k1: 'Sillni librezën shëndetësore dhe analizat e mëparshme të fëmijës.',
@@ -63,6 +65,7 @@ const T = dict('lab', {
     g4: 'Do not stop any medicine without talking to your doctor; tell us which medicines you take.',
     g5: 'Bring an ID document, your doctor’s referral and any earlier results.',
     by_type: 'By type of test',
+    types_eyebrow: 'The guide',
     used_by: 'E.g.:',
     kids: 'Tests for children',
     k1: 'Bring the health booklet and your child’s earlier results.',
@@ -98,6 +101,7 @@ const T = dict('lab', {
     g4: 'Setzen Sie kein Medikament ab, ohne mit Ihrer Ärztin oder Ihrem Arzt zu sprechen; sagen Sie uns, welche Medikamente Sie einnehmen.',
     g5: 'Bringen Sie einen Ausweis, die Überweisung Ihrer Ärztin oder Ihres Arztes und frühere Befunde mit.',
     by_type: 'Nach Art der Analyse',
+    types_eyebrow: 'Der Leitfaden',
     used_by: 'Z. B.:',
     kids: 'Analysen bei Kindern',
     k1: 'Bringen Sie das Gesundheitsheft und frühere Befunde Ihres Kindes mit.',
@@ -148,27 +152,27 @@ export function prepPage(ctx) {
   const general = h`<section class="section section-tight" aria-labelledby="h-general">
     <div class="wrap">
       ${sectionHead({ eyebrow: t.prep_eyebrow, title: t.general, id: 'h-general' })}
-      <ol class="rules">${[t.g1, t.g2, t.g3, t.g4, t.g5].map((g, i) => h`<li class="reveal"><span class="rule-num">${String(i + 1).padStart(2, '0')}</span><p>${esc(g)}</p></li>`)}</ol>
+      <ul class="rules">${[['sunrise', t.g1], ['utensils-crossed', t.g2], ['leaf', t.g3], ['pill', t.g4], ['clipboard-list', t.g5]].map(([ic, g]) => h`<li class="reveal"><span class="tile tile-brand">${icon(ic, { size: 22 })}</span><p>${esc(g)}</p></li>`)}</ul>
     </div>
   </section>`;
   const types = Object.keys(PREP).filter((k) => k !== 'none');
   const byType = h`<section class="section section-tint" aria-labelledby="h-types">
     <div class="wrap">
-      ${sectionHead({ eyebrow: t.prep_eyebrow, title: t.by_type, id: 'h-types' })}
+      ${sectionHead({ eyebrow: t.types_eyebrow, title: t.by_type, id: 'h-types' })}
       <div class="prep-grid">${types.map((k) => {
         const tests = TESTS.filter((x) => x.prep === k).slice(0, 6);
         return h`<article class="prep-card reveal" id="prep-${k}">
           <span class="tile tile-brand">${icon(PREP_ICON[k] ?? 'info', { size: 22 })}</span>
-          <h3>${esc(L(PREP[k].short, lang))}</h3>
+          <div><h3>${esc(L(PREP[k].short, lang))}</h3>
           <p>${esc(L(PREP[k].text, lang))}</p>
-          ${tests.length > 0 && h`<p class="prep-tests"><span>${esc(t.used_by)}</span> ${esc(tests.map((x) => L(x.name, lang)).join(', '))}</p>`}
+          ${tests.length > 0 && h`<p class="prep-tests"><span>${esc(t.used_by)}</span> ${esc(tests.map((x) => L(x.name, lang)).join(', '))}</p>`}</div>
         </article>`;
       })}
         <article class="prep-card reveal" id="prep-none">
           <span class="tile tile-mint">${icon('circle-check', { size: 22 })}</span>
-          <h3>${esc(L(PREP.none.short, lang))}</h3>
+          <div><h3>${esc(L(PREP.none.short, lang))}</h3>
           <p>${esc(L(PREP.none.text, lang))}</p>
-          <p class="prep-tests"><span>${esc(t.used_by)}</span> ${esc(TESTS.filter((x) => x.prep === 'none').slice(0, 6).map((x) => L(x.name, lang)).join(', '))}</p>
+          <p class="prep-tests"><span>${esc(t.used_by)}</span> ${esc(TESTS.filter((x) => x.prep === 'none').slice(0, 6).map((x) => L(x.name, lang)).join(', '))}</p></div>
         </article>
       </div>
     </div>
@@ -193,6 +197,6 @@ export function prepPage(ctx) {
     title: `${t.prep_title} · ${SITE.name}`,
     description: t.prep_desc,
     jsonld: [hero.jsonld],
-    body: hero.html + general + byType + extra + ctaBand(ctx, { title: t.prep_cta_title, text: t.prep_cta_text }),
+    body: hero.html + prepPlan(ctx) + general + byType + extra + ctaBand(ctx, { title: t.prep_cta_title, text: t.prep_cta_text }),
   };
 }

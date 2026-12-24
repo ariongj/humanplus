@@ -1,7 +1,7 @@
 // /rreth-nesh/, /kontakt/, /pyetje/ and the 404 page.
 import { SITE, SOCIALS } from '../data/site.mjs';
 import { SERVICES } from '../data/services.mjs';
-import { FAQ } from '../data/faq.mjs';
+import { FAQ, FAQ_GROUPS } from '../data/faq.mjs';
 import { UI } from '../data/ui.mjs';
 import { esc, h, icon, brand, dict, L } from '../lib/html.mjs';
 import { pageHero, sectionHead, ctaBand, faqList, centreGallery, miniMap } from '../lib/parts.mjs';
@@ -56,7 +56,7 @@ const T = dict('centre', {
     c_phones: 'Telefonat',
     c_write: 'Na shkruani',
     c_hours: 'Orari i punës',
-    c_map: 'Hap në Google Maps',
+    c_inside: 'Recepsioni, marrja e mostrave, laboratori, pediatria dhe kabinetet e specialistëve në një ndërtesë.',
     form_title: 'Dërgoni një mesazh',
     form_text: 'Shkruani pyetjen tuaj — mesazhi hapet në WhatsApp ose në e-mail, gati për t’u dërguar.',
     f_name: 'Emri',
@@ -72,6 +72,11 @@ const T = dict('centre', {
     faq_eyebrow: 'Pyetje',
     faq_h1: 'Pyetje të *shpeshta*.',
     faq_lead: 'Nuk e gjeni përgjigjen? Na telefononi ose na shkruani në WhatsApp.',
+    faq_search: 'Kërko te pyetjet',
+    faq_ph: 'p.sh. esëll, urina, çmimi',
+    faq_count: 'Pyetje të gjetura: {n}',
+    faq_none: 'Nuk gjetëm një pyetje të tillë. Na shkruani dhe ju përgjigjemi.',
+    faq_topics: 'Temat',
     nf_title: 'Faqja nuk u gjet',
     nf_h1: 'Kjo faqe *nuk* ekziston.',
     nf_lead: 'Mund të jetë zhvendosur gjatë rinovimit të faqes. Provoni një nga lidhjet më poshtë.',
@@ -124,7 +129,7 @@ const T = dict('centre', {
     c_phones: 'Phone numbers',
     c_write: 'Write to us',
     c_hours: 'Opening hours',
-    c_map: 'Open in Google Maps',
+    c_inside: 'Reception, sample collection, the laboratory, paediatrics and the specialists’ rooms in one building.',
     form_title: 'Send a message',
     form_text: 'Write your question — the message opens in WhatsApp or your e-mail app, ready to send.',
     f_name: 'Name',
@@ -140,6 +145,11 @@ const T = dict('centre', {
     faq_eyebrow: 'Questions',
     faq_h1: 'Frequently asked *questions*.',
     faq_lead: 'Can’t find the answer? Call us or message us on WhatsApp.',
+    faq_search: 'Search the questions',
+    faq_ph: 'e.g. fasting, urine, price',
+    faq_count: 'Questions found: {n}',
+    faq_none: 'We could not find such a question. Message us and we will answer.',
+    faq_topics: 'Topics',
     nf_title: 'Page not found',
     nf_h1: 'This page *does not* exist.',
     nf_lead: 'It may have moved when the site was redesigned. Try one of the links below.',
@@ -192,7 +202,7 @@ const T = dict('centre', {
     c_phones: 'Telefonnummern',
     c_write: 'Schreiben Sie uns',
     c_hours: 'Öffnungszeiten',
-    c_map: 'In Google Maps öffnen',
+    c_inside: 'Rezeption, Probenentnahme, Labor, Kinderheilkunde und die Sprechzimmer der Fachärzte in einem Gebäude.',
     form_title: 'Nachricht senden',
     form_text: 'Schreiben Sie Ihre Frage — die Nachricht öffnet sich in WhatsApp oder in Ihrem E-Mail-Programm, bereit zum Senden.',
     f_name: 'Name',
@@ -208,6 +218,11 @@ const T = dict('centre', {
     faq_eyebrow: 'Fragen',
     faq_h1: 'Häufige *Fragen*.',
     faq_lead: 'Keine Antwort gefunden? Rufen Sie uns an oder schreiben Sie uns auf WhatsApp.',
+    faq_search: 'Fragen durchsuchen',
+    faq_ph: 'z. B. nüchtern, Urin, Preis',
+    faq_count: 'Gefundene Fragen: {n}',
+    faq_none: 'Eine solche Frage haben wir nicht gefunden. Schreiben Sie uns, wir antworten Ihnen.',
+    faq_topics: 'Themen',
     nf_title: 'Seite nicht gefunden',
     nf_h1: 'Diese Seite gibt es *nicht*.',
     nf_lead: 'Sie wurde möglicherweise bei der Erneuerung der Website verschoben. Versuchen Sie einen der Links unten.',
@@ -291,12 +306,6 @@ export function contactPage(ctx) {
   const cards = h`<section class="section section-tight">
     <div class="wrap contact-grid">
       <article class="info-card">
-        <span class="tile tile-brand">${icon('map-pin', { size: 22 })}</span>
-        <h2>${esc(t.c_address)}</h2>
-        <p class="big">${esc(SITE.address.street)}<br />${esc(SITE.address.postalCode)} ${esc(lang === 'sq' ? SITE.address.city : SITE.address.cityEn)}</p>
-        <a class="btn btn-primary" href="${esc(SITE.mapsUrl)}" target="_blank" rel="noopener">${icon('navigation', { size: 18 })}${esc(t.c_map)}</a>
-      </article>
-      <article class="info-card">
         <span class="tile tile-brand">${icon('phone', { size: 22 })}</span>
         <h2>${esc(t.c_phones)}</h2>
         <ul class="phone-list">${SITE.phones.map((p) => h`<li><a href="tel:${p.tel}"><strong>${esc(p.display)}</strong><small>${esc(L(p.label, lang))}</small></a></li>`)}</ul>
@@ -319,8 +328,16 @@ export function contactPage(ctx) {
       </article>
     </div>
   </section>`;
-  const map = h`<section class="section section-tight section-map" aria-label="${esc(t.c_address)}">
-    <div class="wrap">${miniMap(ctx, { id: 'harta' })}</div>
+  const map = h`<section class="section section-tight section-map" aria-labelledby="h-address">
+    <div class="wrap map-side">
+      <div>
+        <p class="eyebrow">${esc(t.c_address)}</p>
+        <h2 id="h-address">${esc(SITE.address.street)}<br />${esc(SITE.address.postalCode)} ${esc(lang === 'sq' ? SITE.address.city : SITE.address.cityEn)}</h2>
+        <p class="section-text">${esc(t.c_inside)}</p>
+        <a class="btn btn-primary" href="${esc(SITE.mapsDirections)}" target="_blank" rel="noopener">${icon('navigation', { size: 18 })}${esc(u.directions)}</a>
+      </div>
+      ${miniMap(ctx, { id: 'harta' })}
+    </div>
   </section>`;
   const form = h`<section class="section section-tint" aria-labelledby="h-form">
     <div class="wrap form-in">
@@ -352,7 +369,22 @@ export function faqPage(ctx) {
     '@type': 'FAQPage',
     mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: L(f.q, lang), acceptedAnswer: { '@type': 'Answer', text: L(f.a, lang) } })),
   };
-  const body = h`<section class="section section-tight"><div class="wrap"><div class="narrow">${faqList(FAQ, ctx)}</div></div></section>`;
+  const groups = FAQ_GROUPS.map((g) => ({ ...g, list: g.items.map((id) => FAQ.find((f) => f.id === id)) }));
+  const body = h`<section class="section section-tight"><div class="wrap faq-page">
+    <div class="faq-side">
+      <div class="plan-search js-only">
+        <label class="sr-only" for="faq-q">${esc(t.faq_search)}</label>
+        ${icon('search', { size: 18 })}
+        <input id="faq-q" type="search" autocomplete="off" placeholder="${esc(t.faq_ph)}" data-faq-q data-count="${esc(t.faq_count)}" />
+      </div>
+      <nav aria-label="${esc(t.faq_topics)}"><ul class="faq-topics">${groups.map((g) => h`<li><a href="#${g.id}">${icon(g.icon, { size: 18 })}<span>${esc(L(g.name, lang))}</span><small>${g.list.length}</small></a></li>`)}</ul></nav>
+      <p class="sr-only" aria-live="polite" data-faq-count></p>
+    </div>
+    <div class="faq-main">
+      ${groups.map((g) => h`<section class="faq-group" id="${g.id}" aria-labelledby="h-${g.id}"><h2 class="group-title" id="h-${g.id}">${esc(L(g.name, lang))}</h2>${faqList(g.list, ctx)}</section>`)}
+      <p class="faq-none" data-faq-none hidden>${esc(t.faq_none)} <a class="link" href="${esc(ctx.wa())}" target="_blank" rel="noopener">WhatsApp${icon('arrow-right', { size: 16 })}</a></p>
+    </div>
+  </div></section>`;
   return {
     id: 'faq',
     title: `${t.faq_title} · ${SITE.name}`,

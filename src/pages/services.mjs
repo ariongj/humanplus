@@ -4,6 +4,7 @@ import { UI } from '../data/ui.mjs';
 import { esc, h, icon, brand, dict, L } from '../lib/html.mjs';
 import { SERVICE_PHOTOS } from '../data/photos.mjs';
 import { photo } from '../lib/photo.mjs';
+import { PANELS } from '../data/tests.mjs';
 import { pageHero, sectionHead, serviceCard, testRow, ctaBand, TEST_BY_ID } from '../lib/parts.mjs';
 import { serviceStaff } from './team.mjs';
 
@@ -30,6 +31,18 @@ const T = dict('services', {
     tests_text: 'Shtojini në listë dhe na e dërgoni — ju tregojmë çmimin dhe përgatitjen.',
     tests_all: 'Të gjitha analizat',
     others: 'Shërbime të tjera',
+    way_eyebrow: 'Vizita',
+    way_title: 'Si shkon *vizita*',
+    lab_1: 'Zgjidhni analizat', lab_1_d: 'Shtojini në “Lista ime” dhe na e dërgoni. Recepsioni ju tregon çmimin.',
+    lab_2: 'Përgatituni', lab_2_d: 'Plani juaj tregon hap pas hapi çfarë të bëni para se të vini.', lab_2_a: 'Hap planin',
+    lab_3: 'Jepni mostrën', lab_3_d: 'Mostra merret këtu në qendër. Stafi ju tregon kur dhe si t’i merrni rezultatet.',
+    lab_4: 'Lexoni rezultatin', lab_4_d: 'Udhëzuesi ynë shpjegon çfarë do të thotë çdo kolonë e fletës.', lab_4_a: 'Si lexohet',
+    doc_1: 'Rezervoni', doc_1_d: 'Me telefon, WhatsApp ose këtu në faqe. Recepsioni e konfirmon orën.', doc_1_a: 'Rezervo termin',
+    doc_2: 'Takoni mjekun', doc_2_d: 'Sillni udhëzimin nëse e keni, listën e barnave dhe analizat e mëparshme.',
+    doc_3: 'Analizat aty për aty', doc_3_d: 'Nëse mjeku kërkon analiza, laboratori është në të njëjtën ndërtesë.', doc_3_a: 'Shiko analizat',
+    doc_4: 'Shqyrtoni rezultatet', doc_4_d: 'Rezultatet i shqyrtoni me të njëjtin ekip.',
+    panels: 'Paketa që i përfshijnë këto analiza',
+    panel_n: '{n} analiza',
     book_this: 'Rezervo termin',
     ask: 'Pyet në WhatsApp',
     aside_title: 'Rezervoni ose pyetni',
@@ -58,6 +71,18 @@ const T = dict('services', {
     tests_text: 'Add them to your list and send it to us — we will tell you the price and how to prepare.',
     tests_all: 'All lab tests',
     others: 'Other services',
+    way_eyebrow: 'The visit',
+    way_title: 'How the *visit* goes',
+    lab_1: 'Choose the tests', lab_1_d: 'Add them to “My list” and send it to us. Reception tells you the price.',
+    lab_2: 'Prepare', lab_2_d: 'Your plan shows step by step what to do before you come.', lab_2_a: 'Open the plan',
+    lab_3: 'Give the sample', lab_3_d: 'The sample is taken here at the centre. The staff tell you when and how to collect your results.',
+    lab_4: 'Read the result', lab_4_d: 'Our guide explains what each column of the report means.', lab_4_a: 'How to read it',
+    doc_1: 'Book', doc_1_d: 'By phone, on WhatsApp or here on the site. Reception confirms the time.', doc_1_a: 'Book an appointment',
+    doc_2: 'See the doctor', doc_2_d: 'Bring your referral if you have one, the list of your medicines and any earlier results.',
+    doc_3: 'Tests on the spot', doc_3_d: 'If the doctor asks for tests, the laboratory is in the same building.', doc_3_a: 'See the tests',
+    doc_4: 'Go through the results', doc_4_d: 'You go through the results with the same team.',
+    panels: 'Check-ups that include these tests',
+    panel_n: '{n} tests',
     book_this: 'Book an appointment',
     ask: 'Ask on WhatsApp',
     aside_title: 'Book or ask',
@@ -86,6 +111,18 @@ const T = dict('services', {
     tests_text: 'Fügen Sie sie Ihrer Liste hinzu und senden Sie uns die Liste — wir nennen Ihnen den Preis und sagen Ihnen, wie Sie sich vorbereiten.',
     tests_all: 'Alle Laboranalysen',
     others: 'Weitere Leistungen',
+    way_eyebrow: 'Der Besuch',
+    way_title: 'So läuft Ihr *Besuch* ab',
+    lab_1: 'Analysen wählen', lab_1_d: 'Fügen Sie sie zu „Meine Liste“ hinzu und senden Sie uns die Liste. Die Rezeption nennt Ihnen den Preis.',
+    lab_2: 'Vorbereiten', lab_2_d: 'Ihr Plan zeigt Schritt für Schritt, was vor dem Besuch zu tun ist.', lab_2_a: 'Plan öffnen',
+    lab_3: 'Probe abgeben', lab_3_d: 'Die Probe wird hier im Zentrum entnommen. Unser Personal sagt Ihnen, wann und wie Sie Ihre Ergebnisse erhalten.',
+    lab_4: 'Befund lesen', lab_4_d: 'Unser Leitfaden erklärt, was jede Spalte des Befunds bedeutet.', lab_4_a: 'So lesen Sie ihn',
+    doc_1: 'Termin buchen', doc_1_d: 'Telefonisch, per WhatsApp oder hier auf der Website. Die Rezeption bestätigt die Uhrzeit.', doc_1_a: 'Termin buchen',
+    doc_2: 'In die Sprechstunde kommen', doc_2_d: 'Bringen Sie, falls vorhanden, die Überweisung, die Liste Ihrer Medikamente und frühere Befunde mit.',
+    doc_3: 'Analysen vor Ort', doc_3_d: 'Falls Analysen nötig sind: Das Labor befindet sich im selben Gebäude.', doc_3_a: 'Analysen ansehen',
+    doc_4: 'Ergebnisse besprechen', doc_4_d: 'Die Ergebnisse besprechen Sie mit demselben Team.',
+    panels: 'Check-ups mit diesen Analysen',
+    panel_n: '{n} Analysen',
     book_this: 'Termin buchen',
     ask: 'Auf WhatsApp fragen',
     aside_title: 'Buchen oder fragen',
@@ -96,6 +133,35 @@ const T = dict('services', {
 });
 
 const isLab = (s) => s.group === 'lab';
+
+/** The visit in four steps: choose → prepare → sample → result for the laboratory, book → doctor → tests → results else. */
+function visitSteps(ctx, s) {
+  const t = T[ctx.lang];
+  const k = isLab(s) ? 'lab' : 'doc';
+  const go = isLab(s)
+    ? { 2: `${ctx.url('pergatitja')}#plani`, 4: ctx.url('rezultatet') }
+    : { 1: `${ctx.url('rezervo')}?sherbimi=${s.slug}`, 3: s.tests?.length ? '#h-tests' : ctx.url('analizat') };
+  const pic = isLab(s) ? ['list-checks', 'sunrise', 'test-tubes', 'clipboard-list'] : ['calendar-check', 'stethoscope', 'test-tubes', 'clipboard-list'];
+  return h`<section class="section section-tight" aria-labelledby="h-way">
+    <div class="wrap">
+      ${sectionHead({ eyebrow: t.way_eyebrow, title: t.way_title, id: 'h-way' })}
+      <ol class="way">${pic.map((ic, i) => h`<li class="reveal">
+        <span class="way-pic">${icon(ic, { size: 24 })}</span>
+        <div><h3>${esc(t[`${k}_${i + 1}`])}</h3><p>${esc(t[`${k}_${i + 1}_d`])}</p>
+        ${go[i + 1] && h`<a class="link" href="${esc(go[i + 1])}">${esc(t[`${k}_${i + 1}_a`])}${icon('arrow-right', { size: 16 })}</a>`}</div>
+      </li>`)}</ol>
+    </div>
+  </section>`;
+}
+
+/** The check-ups that share at least two tests with a service, the closest first (or the ones the service names). */
+const relatedPanels = (s) => s.panels
+  ? s.panels.map((id) => PANELS.find((p) => p.id === id))
+  : PANELS.map((p) => [p, p.tests.filter((id) => s.tests.includes(id)).length])
+    .filter(([, n]) => n > 1)
+    .sort((a, b) => b[1] / b[0].tests.length - a[1] / a[0].tests.length)
+    .slice(0, 3)
+    .map(([p]) => p);
 
 /** The card that closes the specialist group: more specialties are coming (the clinic's own words). */
 /** "More specialties are coming" — the clinic's own words; a line under the specialists, not a service of its own. */
@@ -160,9 +226,10 @@ export function servicePage(ctx, s) {
         <ul class="ticks ticks-cards">${L(s.items, lang).map((it) => h`<li class="reveal">${icon('circle-check', { size: 22 })}<span>${esc(it)}</span></li>`)}</ul>
         ${s.note && h`<p class="note">${icon('info', { size: 18 })}<span>${esc(L(s.note, lang))}</span></p>`}
       </div>
-      <aside class="svc-aside">${aside}</aside>
+      <div class="svc-aside">${aside}</div>
     </div>
   </section>`;
+  const panels = s.tests?.length ? relatedPanels(s) : [];
   const tests = s.tests?.length
     ? h`<section class="section section-tint" aria-labelledby="h-tests">
       <div class="wrap">
@@ -170,7 +237,9 @@ export function servicePage(ctx, s) {
           ${sectionHead({ eyebrow: u.nav_tests, title: t.tests, text: t.tests_text, id: 'h-tests' })}
           <a class="btn btn-outline" href="${esc(ctx.url('analizat'))}${s.cat ? `?kategoria=${s.cat}` : ''}">${esc(s.cat ? t.tests_cat : t.tests_all)}${icon('arrow-right', { size: 18 })}</a>
         </div>
-        <ul class="tests tests-cards">${s.tests.map((id) => testRow(ctx, TEST_BY_ID.get(id)))}</ul>
+        <ul class="tests tests-two">${s.tests.map((id) => testRow(ctx, TEST_BY_ID.get(id)))}</ul>
+        ${panels.length > 0 && h`<h3 class="group-title rel-title">${esc(t.panels)}</h3>
+        <ul class="rel-panels">${panels.map((p) => h`<li><a href="${esc(ctx.url('paketat'))}#paketa-${p.id}"><span class="tile tile-brand">${icon(p.icon, { size: 22 })}</span><span class="rel-text"><strong>${esc(L(p.name, lang))}</strong><span>${esc(L(p.for, lang))} · ${esc(t.panel_n.replace('{n}', p.tests.length))}</span></span>${icon('chevron-right', { size: 20 })}</a></li>`)}</ul>`}
       </div>
     </section>`
     : '';
@@ -195,6 +264,6 @@ export function servicePage(ctx, s) {
     title: `${name} · ${SITE.fullName}`,
     description: `${L(s.short, lang)} ${name} ${t.detail_desc_suffix}`,
     jsonld: [hero.jsonld, svcLd],
-    body: hero.html + items + serviceStaff(ctx, s.slug) + tests + more + ctaBand(ctx, { title: T[lang].cta_title, text: T[lang].cta_text }),
+    body: hero.html + items + visitSteps(ctx, s) + serviceStaff(ctx, s.slug) + tests + more + ctaBand(ctx, { title: T[lang].cta_title, text: T[lang].cta_text }),
   };
 }

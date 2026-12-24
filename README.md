@@ -40,17 +40,17 @@ links such as `/en/sherbim/pediatri/` keep working.
 | --- | --- | --- |
 | Ballina / Home | `/` | hero with a doctor and the lab, test search and live opening status; quick actions, services, the journey of a sample (see [The explainers](#the-explainers)), inside the centre (lab, sample room, paediatrics, specialists, reception), lab, check-ups, paediatrics, hours, FAQ |
 | Shërbimet / Services | `/sherbimet/` | the laboratory's five modules, then the specialist services |
-| Service pages | `/sherbim/<slug>/` | a picture, what it offers, its most requested tests (add to list) and a link to its catalogue category, book / WhatsApp / call |
-| Analizat / Lab tests | `/analizat/` | the full catalogue: search (Albanian, Serbian, abbreviations), 20 categories, details (description, sample, preparation, components), "Add" to *My list* |
-| Paketat / Check-ups | `/paketat/` | 20 panels in four groups — general (basic, children, women, men 40+, vitamins); sugar, heart and organs (diabetes, heart, thyroid, kidneys, liver, anaemia, bones, stomach & bowel); immunity, joints and allergies (autoimmune, joints & rheumatism, allergy); hormones, pregnancy and procedures (female hormones / PCOS, pregnancy first check, before surgery, hepatitis / HIV / syphilis) — add a whole panel or ask the price |
-| Përgatitja / Preparation | `/pergatitja/` | fasting, morning tests, cycle-day hormones, PSA, urine, stool, swabs, children, samples from home |
+| Service pages | `/sherbim/<slug>/` | a picture, what it offers, the visit in four steps, who works there, its most requested tests (add to list) with a link to the catalogue category, the check-ups that contain them, book / WhatsApp / call |
+| Analizat / Lab tests | `/analizat/` | the full catalogue: search (Albanian, Serbian, abbreviations), 20 categories, often-searched tests as buttons, details (description, sample, preparation, components), "Add" to *My list* |
+| Paketat / Check-ups | `/paketat/` | 20 panels in four groups — general (basic, children, women, men 40+, vitamins); sugar, heart and organs (diabetes, heart, thyroid, kidneys, liver, anaemia, bones, stomach & bowel); immunity, joints and allergies (autoimmune, joints & rheumatism, allergy); hormones, pregnancy and procedures (female hormones / PCOS, pregnancy first check, before surgery, hepatitis / HIV / syphilis) — compact cards that open to their tests; add or remove a whole panel, or ask the price |
+| Përgatitja / Preparation | `/pergatitja/` | *Plani juaj*: chosen tests + time of the visit → personal steps (see [Your preparation plan](#your-preparation-plan)); then fasting, morning tests, cycle-day hormones, PSA, urine, stool, swabs, children, samples from home |
 | Si lexohet rezultati / Reading your results | `/rezultatet/` | an invented lab report explained part by part, a value to move through its range, what changes a result, five questions for the doctor, sources |
-| Rezervo / Book | `/rezervo/` | booking request: service → day → time → details → WhatsApp, Viber or e-mail |
+| Rezervo / Book | `/rezervo/` | booking request: service → day → time (morning / afternoon) → details → WhatsApp, Viber or e-mail, with a summary of what is chosen so far |
 | Rreth nesh / About | `/rreth-nesh/` | since 2011, BAKTOLAB, the team (specialists, lab technicians, nurses) with a link to the staff page, inside the centre, how they work |
 | Stafi / Our team | `/stafi/` | in the header menu: the doctors and staff by group (doctors, laboratory, nurses, reception); until the clinic sends the profiles, a note that they are being prepared, with phone and WhatsApp — on the preview, fictional sample profiles instead (see [Staff](#staff)) |
 | Staff pages | `/stafi/<slug>/` | one person: photo or initials, role and services, biography, education, languages, book with them |
 | Kontakt / Contact | `/kontakt/` | address and map link, three phones, WhatsApp, Viber, e-mail, Facebook, hours, message form |
-| Pyetje / FAQ | `/pyetje/` | ten questions (FAQPage data for Google) |
+| Pyetje / FAQ | `/pyetje/` | fifteen questions in three groups, with a search (FAQPage data for Google) |
 
 The services follow the clinic's own list (November 2026, handwritten note "Laboratori dhe shërbimet specialistike"):
 
@@ -165,6 +165,19 @@ cycle and hormones, pregnancy, before surgery, hepatitis / HIV; for children: pa
 allergies). It suggests up to five of the 20 check-ups with *Add to my list* and *Ask for the price*, and says that it
 is a suggestion, not a diagnosis – the doctor decides. It runs in the browser (`src/assets/finder.js`, rules at the
 top), sends nothing and asks nothing it does not need; texts in `src/lib/finder.mjs`.
+
+## Your preparation plan
+
+At the top of `/pergatitja/` (`#plani`; linked from *Lista ime*, the test pages, the service pages and the booking page).
+The visitor ticks tests (15 common ones, the other 74 through the search) and the time they come (07:30–10:00). They get their
+own steps: the days before, the day before, the last meal, the morning, at the centre. Tests on *Lista ime* are ticked
+already, also when they were added from the full catalogue; `?analiza=tsh,glucose` ticks tests by id.
+
+- The rules are the page's own: the texts of `PREP` in `src/data/tests.mjs` and the general rules. Only the hours are
+  worked out: the last meal lies 12 to 8 hours before the visit, the glucose tolerance test ends about 2 hours after it.
+  Change a rule in both places (`PREP` / `src/pages/lab.mjs` and the texts in `src/lib/prep-plan.mjs`).
+- The plan names a test only where a step does not apply to all of them. It can be copied, and its tests added to the list.
+- It runs in the browser (`src/assets/prep.js`), sends and stores nothing. Without JavaScript the page shows the written guide.
 
 ## How the booking request works
 
@@ -427,7 +440,7 @@ before launch – stock people must never be presented as Human+ staff (no names
 | `src/data/lab-notes.mjs` | the *Good to know* notes on test pages (sq, en, de, with medical sources) and which tests get them |
 | `src/data/lab-human-plus.json` | (optional) facts Human+ has confirmed per test, e.g. the result time |
 | `src/pages/test.mjs` | the page of each lab test, `/analizat/<test>/` |
-| `src/data/faq.mjs` | questions and answers |
+| `src/data/faq.mjs` | questions, answers and their groups (`home`: also on the home page; `chat: false`: not for the assistant) |
 | `src/data/team.mjs` | the doctors and staff for `/stafi/` (empty until the clinic sends them; see [Staff](#staff)) |
 | `src/data/team-samples.mjs` | fictional sample profiles, shown only on the preview while `team.mjs` is empty |
 | `src/pages/team.mjs` | the staff page, each person's page, and *Kush ju pret* on the service pages |
@@ -448,6 +461,7 @@ before launch – stock people must never be presented as Human+ staff (no names
 | `src/assets/map-preview.svg` | the illustrated preview of the mini map (not the real streets) |
 | `src/lib/explain.mjs`, `src/assets/explain.js` | the explainers: a picture that follows its steps, and the range slider (see [The explainers](#the-explainers)) |
 | `src/pages/results.mjs` | `/rezultatet/`, how to read a lab report |
+| `src/lib/prep-plan.mjs`, `src/assets/prep.js` | “Plani juaj” on `/pergatitja/`: texts and markup, the steps worked out from the tests and the time |
 | `src/lib/finder.mjs`, `src/assets/finder.js` | “Cila paketë ju përshtatet?” on `/paketat/`: texts and markup, the rules that pick the check-ups |
 | `src/assets/og/og-sq.png`, `og-en.png` | the 1200 × 630 pictures WhatsApp / Facebook show when a link is shared |
 | `src/static/` | favicons and app icons, copied to the site root |
@@ -671,6 +685,10 @@ Sources of the general explanations:
   the home, results and catalogue pages at 390 px and while the sample journey moves or is swiped; 17 taps and inputs
   answered in 16–168 ms; the home page at rest uses under 1 ms of processor time per second on phones (85 before); a page
   change on slow 4G shows the next page after about 370 ms (480 before);
+- inner pages (December 2026): 23 page types × 3 languages × 5 widths × both versions (690 page loads), 0 findings (errors,
+  failed requests, overflow, cut labels, touch targets under 44 px, axe); 228 checks of the check-ups, the finder, the
+  preparation plan (a complete plan for each of the 89 tests in each language), booking, questions, catalogue, service
+  pages and the pages without JavaScript; the assistant's data unchanged;
 - language menu (same page in the other language, on desktop and phone); catalogue search (Albanian, English,
   German, Serbian, abbreviations), categories, "show more", details, list across pages and tabs (and lists saved by the earlier version), panel add, booking validation, WhatsApp text, `.ics` time zone, contact form.
 

@@ -1,5 +1,17 @@
+import { SITE } from './site.mjs';
+
 // Frequently asked questions. Answers stay within what the clinic has published; anything the clinic still has
 // to decide (prices, result times, payment, insurance) is answered with "ask us" rather than invented.
+// `home`: also on the home page. `chat: false`: not for the assistant, which answers it from its own topics.
+// FAQ_GROUPS orders the questions on /pyetje/.
+
+const hours = (d) => SITE.hours[d].join('–');
+
+export const FAQ_GROUPS = [
+  { id: 'vizita', icon: 'calendar-check', name: { sq: 'Termini dhe vizita', en: 'Appointment and visit', de: 'Termin und Besuch' }, items: ['termin', 'orari', 'gjuhet', 'sjell', 'femijet'] },
+  { id: 'para', icon: 'sunrise', name: { sq: 'Para analizave', en: 'Before the tests', de: 'Vor den Analysen' }, items: ['zgjedh', 'esell', 'barnat', 'cikli', 'urina'] },
+  { id: 'pas', icon: 'clipboard-list', name: { sq: 'Çmimi, lista dhe rezultatet', en: 'Price, list and results', de: 'Preis, Liste und Ergebnisse' }, items: ['cmimi', 'lista', 'rezultatet', 'lexoj', 'privatesia'] },
+];
 
 export const FAQ = [
   {
@@ -99,4 +111,66 @@ export const FAQ = [
       de: 'In der Rruga B, Nr. 16, 10000 Prishtina. Die Wegbeschreibung auf der Karte öffnen Sie über die Kontaktseite — oder rufen Sie uns an, und wir erklären Ihnen den Weg.',
     },
   },
+  {
+    id: 'orari',
+    chat: false,
+    link: ['kontakt', 'nav_contact'],
+    q: { sq: 'Kur jeni të hapur?', en: 'When are you open?', de: 'Wann haben Sie geöffnet?' },
+    a: {
+      sq: `Nga e hëna deri të premten në orën ${hours(1)}, të shtunën në orën ${hours(6)}. Të dielën jemi të mbyllur.`,
+      en: `Monday to Friday ${hours(1)}, Saturday ${hours(6)}. We are closed on Sundays.`,
+      de: `Montag bis Freitag ${hours(1)} Uhr, Samstag ${hours(6)} Uhr. Sonntags haben wir geschlossen.`,
+    },
+  },
+  {
+    id: 'zgjedh',
+    chat: false,
+    link: ['paketat', 'nav_panels'],
+    q: { sq: 'Nuk e di cilat analiza më duhen. Çfarë të bëj?', en: 'I do not know which tests I need. What should I do?', de: 'Ich weiß nicht, welche Analysen ich brauche. Was soll ich tun?' },
+    a: {
+      sq: 'Nëse keni udhëzimin e mjekut, shtoni analizat që shkruhen aty. Nëse jo, te faqja “Paketat” përgjigjeni në tri pyetje dhe shihni paketat që ju përshtaten. Është sugjerim, jo diagnozë: analizat që ju duhen i vendos mjeku.',
+      en: 'If you have a doctor’s referral, add the tests written on it. If not, answer three questions on the “Check-ups” page and see which ones suit you. It is a suggestion, not a diagnosis: your doctor decides which tests you need.',
+      de: 'Wenn Sie eine Überweisung haben, fügen Sie die dort genannten Analysen hinzu. Wenn nicht, beantworten Sie auf der Seite „Check-ups“ drei Fragen und sehen Sie, welche zu Ihnen passen. Das ist ein Vorschlag, keine Diagnose: Welche Analysen Sie brauchen, entscheidet Ihre Ärztin oder Ihr Arzt.',
+    },
+  },
+  {
+    id: 'lista',
+    chat: false,
+    link: ['analizat', 'nav_tests'],
+    q: { sq: 'Si funksionon “Lista ime”?', en: 'How does “My list” work?', de: 'Wie funktioniert „Meine Liste“?' },
+    a: {
+      sq: 'Shtypni “Shto në listë” te analizat ose te paketat që ju duhen. Pastaj hapni “Lista ime” lart në faqe dhe na e dërgoni në WhatsApp, Viber ose me e-mail. Lista ruhet vetëm në shfletuesin tuaj derisa ta dërgoni.',
+      en: 'Press “Add to list” on the tests or check-ups you need. Then open “My list” at the top of the page and send it to us on WhatsApp, Viber or by e-mail. The list stays only in your browser until you send it.',
+      de: 'Klicken Sie bei den gewünschten Analysen oder Check-ups auf „Zur Liste“. Öffnen Sie dann oben auf der Seite „Meine Liste“ und senden Sie sie uns per WhatsApp, Viber oder E-Mail. Die Liste bleibt nur in Ihrem Browser, bis Sie sie senden.',
+    },
+  },
+  {
+    id: 'lexoj',
+    chat: false,
+    link: ['rezultatet', 'nav_results'],
+    q: { sq: 'Si ta lexoj fletën e rezultateve?', en: 'How do I read my lab report?', de: 'Wie lese ich meinen Laborbefund?' },
+    a: {
+      sq: 'Udhëzuesi ynë shpjegon me një shembull çfarë do të thotë çdo kolonë: emri, vlera, njësia, intervali referent dhe shenjat ↑ ↓. Një vlerë jashtë intervalit nuk është diagnozë: rezultatin e shpjegon mjeku juaj.',
+      en: 'Our guide uses an example to explain each column: name, value, unit, reference range and the ↑ ↓ marks. A value outside the range is not a diagnosis: your doctor explains the result.',
+      de: 'Unser Leitfaden erklärt an einem Beispiel jede Spalte: Name, Wert, Einheit, Referenzbereich und die Zeichen ↑ ↓. Ein Wert außerhalb des Bereichs ist keine Diagnose: Das Ergebnis erklärt Ihnen Ihre Ärztin oder Ihr Arzt.',
+    },
+  },
+  {
+    id: 'privatesia',
+    chat: false,
+    link: ['privatesia', 'nav_privacy'],
+    q: { sq: 'Çfarë ndodh me të dhënat e mia në këtë faqe?', en: 'What happens to my data on this site?', de: 'Was geschieht mit meinen Daten auf dieser Website?' },
+    a: {
+      sq: 'Faqja nuk i ruan të dhënat që shkruani. Rezervimi, lista dhe mesazhi hapen në aplikacionin që zgjidhni dhe nisen vetëm kur i dërgoni ju.',
+      en: 'The site does not store what you write. Your booking request, list or message opens in the app you choose and goes out only when you send it.',
+      de: 'Die Website speichert nicht, was Sie eingeben. Terminanfrage, Liste oder Nachricht öffnen sich in der App Ihrer Wahl und werden erst verschickt, wenn Sie sie senden.',
+    },
+  },
 ];
+
+// Every question belongs to exactly one group.
+{
+  const grouped = FAQ_GROUPS.flatMap((g) => g.items).sort().join();
+  const all = FAQ.map((f) => f.id).sort().join();
+  if (grouped !== all) throw new Error(`FAQ_GROUPS does not match FAQ: ${grouped} / ${all}`);
+}
